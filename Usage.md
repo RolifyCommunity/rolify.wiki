@@ -1,0 +1,38 @@
+## Add a role to a user
+
+1. To define a global role:
+
+        user = User.find(1)
+        user.has_role "admin"
+
+2. To define a role scoped to a resource
+
+        user = User.find(2)
+        user.has_role "moderator", Forum.first
+
+## Check roles
+
+1. To check if a user has a global role:
+
+        user = User.find(1)
+        user.has_role "admin" # sets a global role
+        user.has_role? "admin"
+        => true
+
+2. To check if a user has a role scoped to a resource:
+
+        user = User.find(2)
+        user.has_role "moderator", Forum.first # sets a role scoped to a resource
+        user.has_role? "moderator", Forum.first
+        => true
+        user.has_role? "moderator", Forum.last
+        => false
+
+3. A global role has an implicit role for all resources:
+
+        user = User.find(3)
+        user.has_role "moderator" # sets a global role
+        user.has_role? "moderator", Forum.first
+        => true
+        user.has_role? "moderator", Forum.last
+        => true
