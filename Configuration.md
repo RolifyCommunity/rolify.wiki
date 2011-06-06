@@ -12,3 +12,5 @@
     Let’s migrate !
 
         rake db:migrate
+
+Previous: [Installation](https://github.com/EppO/rolify/wiki/Installation) | Next: [Usage](https://github.com/EppO/rolify/wiki/Usage)
