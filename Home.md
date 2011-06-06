@@ -1,5 +1,5 @@
-# Welcome to the rolify wiki !
+## Welcome to the rolify wiki !
 
-* Installation
-* Configuration
-* Usage
+* [Installation](https://github.com/EppO/rolify/wiki/Installation)
+* [Configuration](https://github.com/EppO/rolify/wiki/Configuration)
+* [USage](https://github.com/EppO/rolify/wiki/Usage)
