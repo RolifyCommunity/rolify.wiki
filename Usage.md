@@ -36,3 +36,5 @@
         => true
         user.has_role? "moderator", Forum.last
         => true
+
+Previous: [Configuration](https://github.com/EppO/rolify/wiki/Configuration)
