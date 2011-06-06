@@ -1,1 +1,5 @@
-Welcome to the rolify wiki!
+# Welcome to the rolify wiki !
+
+* Installation
+* Configuration
+* Usage
