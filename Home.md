@@ -2,4 +2,4 @@
 
 * [Installation](https://github.com/EppO/rolify/wiki/Installation)
 * [Configuration](https://github.com/EppO/rolify/wiki/Configuration)
-* [USage](https://github.com/EppO/rolify/wiki/Usage)
+* [Usage](https://github.com/EppO/rolify/wiki/Usage)
