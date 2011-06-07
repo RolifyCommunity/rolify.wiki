@@ -37,6 +37,16 @@
         user.has_role? "moderator", Forum.last
         => true
 
+4. User dynamic shortcuts
+
+        user = User.find(1)
+        user.has_role "admin" # sets a global role
+        user.is_admin?
+        => true
+        user.has_role "moderator", Forum.first
+        user.is_moderator_of? Forum.last
+        => false
+
 ## Multiple roles checking
 
 1. Check if the user has ALL specified roles
