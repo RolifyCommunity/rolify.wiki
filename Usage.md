@@ -51,4 +51,10 @@
         user.has_no_role "moderator", Forum.first
         => true # if user got a moderator role on Forum.first
 
+**Please note that**:
+
+* Trying to remove a global role whereas the user a role with the same name on a resource will remove that scoped role
+* Trying to remove a role scoped to a resource whereas the user has a global role won't remove it
+
+
 Previous: [Configuration](https://github.com/EppO/rolify/wiki/Configuration)
