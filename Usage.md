@@ -37,6 +37,28 @@
         user.has_role? "moderator", Forum.last
         => true
 
+## Multiple roles checking
+
+1. Check if the user has ALL specified roles
+
+        user = User.find(1)
+        user.has_role "admin" # sets a global role
+        user.has_role "moderator", Forum.first # sets a role scoped to a resource
+        user.has_all_roles? "admin", { :name => "moderator", :resource => Forum.first }
+        => true
+        user.has_all_roles? "admin", { :name => "moderator", :resource => Forum.last }
+        => false
+
+2. Check if the user has ANY of specified role
+
+        user = User.find(1)
+        user.has_role "admin" # sets a global role
+        user.has_role "moderator", Forum.first # sets a role scoped to a resource
+        user.has_any_role? "admin", { :name => "moderator", :resource => Forum.first }
+        => true
+        user.has_any_role? "admin", { :name => "moderator", :resource => Forum.last }
+        => true
+
 ## Remove a role from a user
 
 1. Remove a global role
