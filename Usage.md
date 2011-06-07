@@ -37,4 +37,18 @@
         user.has_role? "moderator", Forum.last
         => true
 
+## Remove a role from a user
+
+1. Remove a global role
+
+        user = User.find(1)
+        user.has_no_role "admin"
+        => true # if user got a admin role
+
+2. Remove a role scoped to a resource
+
+        user = User.find(2)
+        user.has_no_role "moderator", Forum.first
+        => true # if user got a moderator role on Forum.first
+
 Previous: [Configuration](https://github.com/EppO/rolify/wiki/Configuration)
