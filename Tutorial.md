@@ -1,4 +1,4 @@
-# Introduction
+# Devise + CanCan + rolify Tutorial
 
 This Tutorial shows you how to setup a [Rails 3.1](https://github.com/rails/rails/tree/3-1-stable) application with a strong and flexible authentication/authorization stack using [Devise](https://github.com/plataformatec/devise), [CanCan](https://github.com/ryanb/cancan) and [rolify](https://github.com/EppO/rolify)
 
