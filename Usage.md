@@ -37,7 +37,7 @@
         user.has_role? "moderator", Forum.last
         => true
 
-4. User dynamic shortcuts
+4. Using dynamic shortcuts
 
         user = User.find(1)
         user.has_role "admin" # sets a global role
