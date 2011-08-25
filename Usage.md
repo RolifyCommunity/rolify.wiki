@@ -47,6 +47,10 @@
         user.is_moderator_of? Forum.last
         => false
 
+5. Some people may have some incompatibility issue with dynamic shortcuts (that use dynamic_method under the hood) with some gems like omniauth, you can disable dynamic_methods by changing the setting in the initializer file:
+
+        Rolify.dynamic_shortcuts = false
+
 ## Multiple roles checking
 
 1. Check if the user has ALL specified roles
