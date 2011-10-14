@@ -115,7 +115,7 @@
 
         user = User.find(3)
         user.has_no_role "moderator", Forum
-        => true # if user got a moderator role on Forum or any instance ofForum
+        => true # if user got a moderator role on Forum or any instance of Forum
 
 **Please note that**:
 
