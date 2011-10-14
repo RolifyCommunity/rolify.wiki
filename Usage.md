@@ -5,10 +5,15 @@
         user = User.find(1)
         user.has_role "admin"
 
-2. To define a role scoped to a resource
+2. To define a role scoped to a resource instance
 
         user = User.find(2)
         user.has_role "moderator", Forum.first
+
+3. To define a role scoped to a resource class
+
+        user = User.find(3)
+        user.has_role "moderator", Forum
 
 ## Check roles
 
@@ -28,16 +33,29 @@
         user.has_role? "moderator", Forum.last
         => false
 
-3. A global role has an implicit role for all resources:
+3. To check if a user has a role scoped to a resource class:
 
         user = User.find(3)
-        user.has_role "moderator" # sets a global role
+        user.has_role "moderator", Forum # sets a role scoped to a resource class
+        user.has_role? "moderator", Forum
+        => true
         user.has_role? "moderator", Forum.first
         => true
         user.has_role? "moderator", Forum.last
         => true
 
-4. Using dynamic shortcuts
+4. A global role has an implicit role for all resources:
+
+        user = User.find(4)
+        user.has_role "moderator" # sets a global role
+        user.has_role? "moderator", Forum.first
+        => true
+        user.has_role? "moderator", Forum.last
+        => true
+        user.has_role? "moderator", Forum
+        => true
+
+5. Using dynamic shortcuts
 
         user = User.find(1)
         user.has_role "admin" # sets a global role
@@ -47,7 +65,7 @@
         user.is_moderator_of? Forum.last
         => false
 
-5. Some people may have some incompatibility issue with dynamic shortcuts (that use dynamic_method under the hood) with some gems like omniauth, you can disable dynamic_methods by changing the setting in the initializer file:
+6. Some people may have some incompatibility issue with dynamic shortcuts (that use dynamic_method under the hood) with some gems like omniauth (it should have been fixed in earlier version though), you can disable dynamic_methods by changing the setting in the initializer file:
 
         Rolify.dynamic_shortcuts = false
 
@@ -57,10 +75,13 @@
 
         user = User.find(1)
         user.has_role "admin" # sets a global role
-        user.has_role "moderator", Forum.first # sets a role scoped to a resource
-        user.has_all_roles? "admin", { :name => "moderator", :resource => Forum.first }
+        user.has_role "moderator", Forum.first # sets a role scoped to a resource instance
+        user.has_role "visitor", Forum # set a role scoped to a resource class
+        user.has_all_roles? "admin", { :name => "moderator", :resource => Forum.first }, { :name => "visitor", :resource => Forum }
         => true
         user.has_all_roles? "admin", { :name => "moderator", :resource => Forum.last }
+        => false
+        user.has_all_roles? "god", { :name => "visitor", :resource => Forum }
         => false
 
 2. Check if the user has ANY of specified role
@@ -68,9 +89,12 @@
         user = User.find(1)
         user.has_role "admin" # sets a global role
         user.has_role "moderator", Forum.first # sets a role scoped to a resource
-        user.has_any_role? "admin", { :name => "moderator", :resource => Forum.first }
+        user.has_role "visitor", Forum # set a role scoped to a resource class
+        user.has_any_role? "admin", { :name => "moderator", :resource => Forum.first }, { :name => "visitor", :resource => Forum }
         => true
         user.has_any_role? "admin", { :name => "moderator", :resource => Forum.last }
+        => true
+        user.has_any_role? "god", { :name => "visitor", :resource => Forum }
         => true
 
 ## Remove a role from a user
@@ -81,16 +105,24 @@
         user.has_no_role "admin"
         => true # if user got a admin role
 
-2. Remove a role scoped to a resource
+2. Remove a role scoped to a resource instance
 
         user = User.find(2)
         user.has_no_role "moderator", Forum.first
         => true # if user got a moderator role on Forum.first
 
+3. Remove a role scoped to a resource class
+
+        user = User.find(3)
+        user.has_no_role "moderator", Forum
+        => true # if user got a moderator role on Forum or any instance ofForum
+
 **Please note that**:
 
-* Trying to remove a global role whereas the user a role with the same name on a resource will remove that scoped role
-* Trying to remove a role scoped to a resource whereas the user has a global role won't remove it
+* Trying to remove a global role whereas the user a role with the same name on a resource will remove that scoped role (whatever the scope is)
+* Trying to remove a class scoped role whereas the user an instance scoped role with the same name on a resource will remove that instance scoped role
+* Trying to remove a role scoped to a resource class whereas the user has a global role won't remove it
+* Trying to remove a role scoped to a resource instance whereas the user has a global role won't remove it
 
 
 Previous: [Configuration](https://github.com/EppO/rolify/wiki/Configuration)
