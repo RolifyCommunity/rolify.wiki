@@ -9,7 +9,7 @@
 
     You can also disable dynamic shortcut methods usage by adding ``--no-dynamic-shortcuts`` like this: 
 
-        rails g rolify:role --no-dynamic_shortcuts Role User
+        rails g rolify:role Role User --no-dynamic_shortcuts
 
 2. Run the migration
 
