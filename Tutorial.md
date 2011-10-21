@@ -54,7 +54,7 @@ This Tutorial shows you how to setup a [Rails 3.1](https://github.com/rails/rail
 
 3. Check if the user has admin rights
 
-        > ability = Abaility.new(user)
+        > ability = Ability.new(user)
         > ability.can? :manage, :all
          => true
 
