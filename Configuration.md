@@ -11,7 +11,7 @@
 
         rails g rolify:role Role User --dynamic_shortcuts
 
-    Starting from rolify v2, dynamic shortcuts are disabled by default.
+    **Starting from rolify v2, dynamic shortcuts are disabled by default.**
 
 2. Run the migration
 
