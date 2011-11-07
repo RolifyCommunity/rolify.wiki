@@ -7,9 +7,11 @@
 
     Role and User classes are the default. You can specify any Role class name you want. This is completly a new file so any name can do the job. For the User class name, you would probably use the one provided by your authentication solution. rolify just adds some class methods in an existing User class.
 
-    You can also disable dynamic shortcut methods usage by adding ``--no-dynamic-shortcuts`` like this: 
+    You can also enable dynamic shortcut methods usage by adding ``--dynamic-shortcuts`` like this: 
 
-        rails g rolify:role Role User --no-dynamic_shortcuts
+        rails g rolify:role Role User --dynamic_shortcuts
+
+    Starting from rolify v2, dynamic shortcuts are disabled by default.
 
 2. Run the migration
 
