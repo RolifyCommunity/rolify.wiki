@@ -55,7 +55,7 @@
         user.has_role? "moderator", Forum
         => true
 
-5. Using dynamic shortcuts
+5. Using dynamic shortcuts (read also #6)
 
         user = User.find(1)
         user.has_role "admin" # sets a global role
@@ -65,9 +65,13 @@
         user.is_moderator_of? Forum.last
         => false
 
-6. Some people may have some incompatibility issue with dynamic shortcuts (that use dynamic_method under the hood) with some gems like omniauth (it should have been fixed in earlier version though), you can disable dynamic_methods by changing the setting in the initializer file:
+6. To be able to use dynamic shortcuts, you need to enable it first in the initializer file:
 
-        Rolify.dynamic_shortcuts = false
+        Rolify.dynamic_shortcuts = true if defined?(Rails::Server) == true || defined?(Rails::Console) == true
+
+And to uncomment the `extend Rolify::Dynamic` line in the User class:
+
+        extend Rolify::Dynamic
 
 ## Multiple roles checking
 
