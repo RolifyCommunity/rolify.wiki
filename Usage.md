@@ -32,6 +32,10 @@
         => true
         user.has_role? "moderator", Forum.last
         => false
+        user.has_role? "moderator"
+        => false # returns false because the role is not global
+        user.has_role? "moderator", :any
+        => true # returns true because the user has at least one moderator role
 
 3. To check if a user has a role scoped to a resource class:
 
@@ -43,6 +47,10 @@
         => true
         user.has_role? "moderator", Forum.last
         => true
+        user.has_role? "moderator"
+        => false
+        user.has_role? "moderator", :any
+        => true
 
 4. A global role has an implicit role for all resources:
 
@@ -53,6 +61,8 @@
         user.has_role? "moderator", Forum.last
         => true
         user.has_role? "moderator", Forum
+        => true
+        user.has_role? "moderator", :any
         => true
 
 5. Using dynamic shortcuts (read also #6)
