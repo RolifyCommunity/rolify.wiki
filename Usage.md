@@ -15,6 +15,8 @@
         user = User.find(3)
         user.has_role "moderator", Forum
 
+4. Starting from rolify 2.1, ``grant`` is a method alias for ``has_role``
+
 ## Check roles
 
 1. To check if a user has a global role:
@@ -131,12 +133,13 @@ And to uncomment the `extend Rolify::Dynamic` line in the User class:
         user.has_no_role "moderator", Forum
         => true # if user got a moderator role on Forum or any instance of Forum
 
+4. Starting from rolify 2.1, ``revoke`` is a method alias for ``has_no_role``.
+
 **Please note that**:
 
 * Trying to remove a global role whereas the user a role with the same name on a resource will remove that scoped role (whatever the scope is)
 * Trying to remove a class scoped role whereas the user an instance scoped role with the same name on a resource will remove that instance scoped role
 * Trying to remove a role scoped to a resource class whereas the user has a global role won't remove it
 * Trying to remove a role scoped to a resource instance whereas the user has a global role won't remove it
-
 
 Previous: [Configuration](https://github.com/EppO/rolify/wiki/Configuration)
