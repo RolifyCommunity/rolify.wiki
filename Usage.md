@@ -136,7 +136,7 @@ And to uncomment the `extend Rolify::Dynamic` line in the User class:
         user.has_no_role "moderator", Forum
         => true # if user got a moderator role on Forum or any instance of Forum
 
-4. Starting from rolify 2.1, ``revoke`` is a method alias for ``has_no_role``.
+4. Starting from rolify 2.1, ``revoke`` is a method alias for ``has_no_role``
 
         user = User.find(4)
         user.revoke "moderator", Forum.first
