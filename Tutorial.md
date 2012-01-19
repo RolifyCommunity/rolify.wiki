@@ -32,7 +32,7 @@ This Tutorial shows you how to setup a [Rails 3.1](https://github.com/rails/rail
 
 2. Edit the Ability model class, add these lines in the initialize method:
 
-         if user.is_admin?
+         if user.has_role? "admin"
            can :manage, :all
          else
            can :read, :all
