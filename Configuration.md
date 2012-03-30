@@ -13,7 +13,7 @@
 
     `*`**Starting from rolify v2, dynamic shortcuts are disabled by default.**
 
-    If you want to use Mongoid instead of ActiveRecord, put it as third argument of the generator:
+    Starting from rolify 3.0, if you want to use Mongoid instead of ActiveRecord, put it as third argument of the generator:
 
         rails g rolify:role Role User mongoid
 
