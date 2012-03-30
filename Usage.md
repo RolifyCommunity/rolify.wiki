@@ -70,7 +70,27 @@
         user.has_role? "moderator", :any
         => true
 
-5. Using dynamic shortcuts (read also #6)
+## Dynamic shortcuts
+
+To be able to use dynamic shortcuts, make sure it's enable in the initializer file (config/initializer/rolify.rb):
+
+### Rolify 2.x and earlier
+
+        Rolify.dynamic_shortcuts = true if defined?(Rails::Server) == true || defined?(Rails::Console) == true
+
+And uncomment the `extend Rolify::Dynamic` line in the User class:
+
+        extend Rolify::Dynamic
+
+### Rolify 3.x and later
+
+        Rolify.configure do |c|
+          c.use_dynamic_shortcuts
+        end
+
+that's it !
+
+### Usage
 
         user = User.find(1)
         user.has_role "admin" # sets a global role
@@ -79,14 +99,6 @@
         user.has_role "moderator", Forum.first
         user.is_moderator_of? Forum.last
         => false
-
-6. To be able to use dynamic shortcuts, you need to enable it first in the initializer file:
-
-        Rolify.dynamic_shortcuts = true if defined?(Rails::Server) == true || defined?(Rails::Console) == true
-
-And to uncomment the `extend Rolify::Dynamic` line in the User class:
-
-        extend Rolify::Dynamic
 
 ## Multiple roles checking
 
