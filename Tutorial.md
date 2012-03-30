@@ -4,7 +4,7 @@ This Tutorial shows you how to setup a [Rails 3.1](https://github.com/rails/rail
 
 # Installation
 
-1. First, create a bare new rails app. If you have already an existing app with Devise and Cancan already set up and you just want to add rolify, just add rolify in your Gemfile, run `bundle install` and skip to step 6
+1. First, create a bare new rails app. If you already have an existing app with Devise and Cancan set up and you just want to add rolify, just add rolify in your Gemfile, run `bundle install` and skip to step 6
   * `# rails new rolify_tutorial`
   * edit the `Gemfile` and add Devise, CanCan and rolify gems:
 ```ruby
