@@ -160,4 +160,30 @@ that's it !
 * Trying to remove a role scoped to a resource class whereas the user has a global role won't remove it
 * Trying to remove a role scoped to a resource instance whereas the user has a global role won't remove it
 
+## Resource role querying
+
+Starting from rolify 3.0, you can search roles on instance level or class level resources.
+
+1. Instance level
+
+        forum = Forum.first
+        forum.roles
+        # => [ list of roles that are only binded to forum instance ]
+        forum.applied_roles
+        # => [ list of roles binded to forum instance and to the Forum class ]
+
+2. Class level
+
+        Forum.with_role("admin")
+        # => [ list of Forum instances that has role "admin" binded to it ] 
+        Forum.with_role("admin", current_user)
+        # => [ list of Forum instances that has role "admin" binded to it and belongs to current_user roles ]
+        
+        Forum.find_roles
+        # => [ list of roles that binded to any Forum instance or to the Forum class ]
+        Forum.find_roles("admin")
+        # => [ list of roles that binded to any Forum instance or to the Forum class with "admin" as a role name ]
+        Forum.find_roles("admin", current_user)
+        # => [ list of roles that binded to any Forum instance or to the Forum class with "admin" as a role name and belongs to current_user roles ]
+
 Previous: [Configuration](https://github.com/EppO/rolify/wiki/Configuration)
