@@ -1,19 +1,25 @@
 ## Using rolify's generator
 
-1. Generate Role Model
+1. Generate Role model
     First, create your Role model and migration file using this generator:
     
         rails g rolify:role Role User
 
-    Role and User classes are the default. You can specify any Role class name you want. This is completly a new file so any name can do the job. For the User class name, you would probably use the one provided by your authentication solution. rolify just adds some class methods in an existing User class.
+    Role and User classes are the default. You can omit them. Depending of your needs, you can specify any Role class name you want. This is completly a new file so any name can do the job. For the User class name, you would probably use the one provided by your authentication solution. rolify just adds a class methods inside existing User class.
 
     You can also enable dynamic shortcut methods usage by adding ``--dynamic-shortcuts`` like this: 
 
         rails g rolify:role Role User --dynamic_shortcuts
 
-    **Starting from rolify v2, dynamic shortcuts are disabled by default.**
+    `*`**Starting from rolify v2, dynamic shortcuts are disabled by default.**
 
-2. Run the migration
+    If you want to use Mongoid instead of ActiveRecord, put it as third argument of the generator:
+
+        rails g rolify:role Role User mongoid
+
+    In that case, you need to explicitly put the Role and User classes as first and second arguments.
+
+2. Run the migration (only if you use ActiveRecord adapter, otherwise skip this step)
 
     Let’s migrate !
 
