@@ -3,6 +3,7 @@
 * [[Installation]]
 * [[Configuration]]
 * [[Usage]]
+* [[FAQ]]
 
 ### Tutorial
 
