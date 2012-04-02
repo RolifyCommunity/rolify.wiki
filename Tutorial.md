@@ -100,7 +100,7 @@ end
 ```
 
 * don't use ``can?`` method for class checking. Use rolify instead. so if you want to display a button or some info only if a user has a specific class role, use this:
-```ruby
+```rhtml
 <% if user.has_role :moderator %>
 <% end %>
 ```
