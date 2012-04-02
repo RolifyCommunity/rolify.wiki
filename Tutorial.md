@@ -1,6 +1,6 @@
 # Devise + CanCan + rolify Tutorial
 
-This Tutorial shows you how to setup a [Rails >=3.1](http://rubyonrails.org/) application with a strong and flexible authentication/authorization stack using [Devise](https://github.com/plataformatec/devise), [CanCan](https://github.com/ryanb/cancan) and [rolify](https://github.com/EppO/rolify)
+This Tutorial shows you how to setup a [Rails >=3.1](http://rubyonrails.org/) application with a strong and flexible authentication/authorization stack using [Devise](https://github.com/plataformatec/devise), [CanCan](https://github.com/ryanb/cancan) and [rolify](https://github.com/EppO/rolify) (3.0 and later)
 
 # Installation
 
