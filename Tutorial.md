@@ -36,7 +36,7 @@ gem 'rolify'
 
 2. Edit the Ability model class, add these lines in the initialize method:
 ```ruby
-if user.has_role? "admin"
+if user.has_role? :admin
   can :manage, :all
 else
   can :read, :all
@@ -77,7 +77,7 @@ end
 If you want to use class scoped role with CanCan, it's a bit tricky. Currently in CanCan 1.x, you cannot  mix instance and class checking, because the two are OR-ed and class checking skips the hash of conditions (see https://github.com/ryanb/cancan/wiki/Checking-Abilities for more details). 
 Let's take this ability class example:
 ```ruby
-if user.has_role? "admin"
+if user.has_role? :admin
   can :manage, :all
 else
   can :read, Forum
@@ -90,7 +90,7 @@ But you can use some workarounds:
 
 * don't use the class scoped role for an instance. That means, you will need class scoped only roles and instance scoped only roles separated. In that case, it's better to use different action names like:
 ```ruby
-if user.has_role? "admin"
+if user.has_role? :admin
   can :manage, :all
 else
   can :read, Forum
@@ -107,7 +107,7 @@ end
 ```
 and for the instance scoped roles, you still are able to use the ``Ability`` class:
 ```ruby
-if user.has_role? "admin"
+if user.has_role? :admin
   can :manage, :all
 else
   can :read, Forum
