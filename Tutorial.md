@@ -113,4 +113,4 @@ else
   can :write, Forum, :id => Forum.with_role(:moderator, user)
 end
 ```
-Please note that the ``with_role`` method allows us to restrict the Forum instances the user has a role on. It's provided by rolify library using ``resourcify`` method on the ``Forum` class.
+Please note that the ``with_role`` method allows us to restrict the Forum instances the user has a role on. It's provided by rolify library using ``resourcify`` method on the ``Forum`` class.
