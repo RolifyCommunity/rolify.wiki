@@ -43,7 +43,7 @@ else
 end
 ```
 
-3. Use the resourcify method in all models you want want to put a role on. For example, if we have the Forum model:
+3. Use the resourcify method in all models you want to put a role on. For example, if we have the Forum model:
 ```ruby
 class Forum < ActiveRecord::Base
   resourcify
