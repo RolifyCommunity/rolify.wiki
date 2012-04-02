@@ -11,3 +11,4 @@ To make it work, you need 2 ``Role`` classes (``Role`` and ``AdminRole``), so 2 
 In ``User`` class, you just have to put ``rolify`` method in it
 In ``AdminUser`` class, you would add: ``rolify :role_cname => "AdminRole"`` to make it work
 
+---
