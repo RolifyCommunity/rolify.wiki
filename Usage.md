@@ -20,6 +20,7 @@
         user = User.find(4)
         user.grant :moderator, Forum.last
 ```
+
 ## Check roles
 
 1. To check if a user has a global role:
@@ -70,6 +71,7 @@
         user.has_role? :moderator, :any
         => true
 ```
+
 ## Dynamic shortcuts
 
 To be able to use dynamic shortcuts, make sure it's enable in the initializer file (config/initializer/rolify.rb):
@@ -100,6 +102,7 @@ that's it !
         user.is_moderator_of? Forum.last
         => false
 ```
+
 ## Multiple roles checking
 
 1. Check if the user has ALL specified roles
@@ -128,6 +131,7 @@ that's it !
         user.has_any_role? :god, { :name => :visitor, :resource => Forum }
         => true
 ```
+
 ## Remove a role from a user
 
 1. Remove a global role
@@ -153,6 +157,7 @@ that's it !
         user = User.find(4)
         user.revoke :moderator, Forum.first
 ```
+
 **Please note**:
 
 * Trying to remove a global role whereas the user a role with the same name on a resource will remove that scoped role (whatever the scope is)
