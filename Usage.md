@@ -18,56 +18,56 @@
 4. Starting from rolify 2.1, ``grant`` is a method alias for ``add_role``
 ```ruby
         user = User.find(4)
-        user.grant "moderator", Forum.last
+        user.grant :moderator, Forum.last
 ```
 ## Check roles
 
 1. To check if a user has a global role:
 ```ruby
         user = User.find(1)
-        user.add_role "admin" # sets a global role
-        user.has_role? "admin"
+        user.add_role :admin # sets a global role
+        user.has_role? :admin
         => true
 ```
 2. To check if a user has a role scoped to a resource:
 ```ruby
         user = User.find(2)
-        user.add_role "moderator", Forum.first # sets a role scoped to a resource
-        user.has_role? "moderator", Forum.first
+        user.add_role :moderator, Forum.first # sets a role scoped to a resource
+        user.has_role? :moderator, Forum.first
         => true
-        user.has_role? "moderator", Forum.last
+        user.has_role? :moderator, Forum.last
         => false
-        user.has_role? "moderator"
+        user.has_role? :moderator
         => false # returns false because the role is not global
-        user.has_role? "moderator", :any
+        user.has_role? :moderator, :any
         => true # returns true because the user has at least one moderator role
 ```
 3. To check if a user has a role scoped to a resource class:
 ```ruby
         user = User.find(3)
-        user.add_role "moderator", Forum # sets a role scoped to a resource class
-        user.has_role? "moderator", Forum
+        user.add_role :moderator, Forum # sets a role scoped to a resource class
+        user.has_role? :moderator, Forum
         => true
-        user.has_role? "moderator", Forum.first
+        user.has_role? :moderator, Forum.first
         => true
-        user.has_role? "moderator", Forum.last
+        user.has_role? :moderator, Forum.last
         => true
-        user.has_role? "moderator"
+        user.has_role? :moderator
         => false
-        user.has_role? "moderator", :any
+        user.has_role? :moderator, :any
         => true
 ```
 4. A global role has an implicit role for all resources:
 ```ruby
         user = User.find(4)
-        user.add_role "moderator" # sets a global role
-        user.has_role? "moderator", Forum.first
+        user.add_role :moderator # sets a global role
+        user.has_role? :moderator, Forum.first
         => true
-        user.has_role? "moderator", Forum.last
+        user.has_role? :moderator, Forum.last
         => true
-        user.has_role? "moderator", Forum
+        user.has_role? :moderator, Forum
         => true
-        user.has_role? "moderator", :any
+        user.has_role? :moderator, :any
         => true
 ```
 ## Dynamic shortcuts
@@ -108,7 +108,7 @@ that's it !
         user.add_role :admin # sets a global role
         user.add_role :moderator, Forum.first # sets a role scoped to a resource instance
         user.add_role :visitor, Forum # set a role scoped to a resource class
-        user.has_all_roles? "admin", { :name => :moderator, :resource => Forum.first }, { :name => :visitor, :resource => Forum }
+        user.has_all_roles? :admin, { :name => :moderator, :resource => Forum.first }, { :name => :visitor, :resource => Forum }
         => true
         user.has_all_roles? :admin, { :name => :moderator, :resource => Forum.last }
         => false
@@ -120,7 +120,7 @@ that's it !
         user = User.find(1)
         user.add_role :admin # sets a global role
         user.add_role :moderator, Forum.first # sets a role scoped to a resource
-        user.add_role :"visitor, Forum # set a role scoped to a resource class
+        user.add_role :visitor, Forum # set a role scoped to a resource class
         user.has_any_role? :admin, { :name => :moderator, :resource => Forum.first }, { :name => :visitor, :resource => Forum }
         => true
         user.has_any_role? :admin, { :name => :moderator, :resource => Forum.last }
@@ -174,16 +174,16 @@ Starting from rolify 3.0, you can search roles on instance level or class level 
 ```
 2. Class level
 ```ruby
-        Forum.with_role("admin")
+        Forum.with_role(:admin)
         # => [ list of Forum instances that has role "admin" binded to it ] 
-        Forum.with_role("admin", current_user)
+        Forum.with_role(:admin, current_user)
         # => [ list of Forum instances that has role "admin" binded to it and belongs to current_user roles ]
         
         Forum.find_roles
         # => [ list of roles that binded to any Forum instance or to the Forum class ]
-        Forum.find_roles("admin")
+        Forum.find_roles(:admin)
         # => [ list of roles that binded to any Forum instance or to the Forum class with "admin" as a role name ]
-        Forum.find_roles("admin", current_user)
+        Forum.find_roles(:admin, current_user)
         # => [ list of roles that binded to any Forum instance or to the Forum class with "admin" as a role name and belongs to current_user roles ]
 ```
 Previous: [Configuration](https://github.com/EppO/rolify/wiki/Configuration)
