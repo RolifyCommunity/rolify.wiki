@@ -3,19 +3,19 @@
 1. To define a global role:
 
         user = User.find(1)
-        user.has_role "admin"
+        user.add_role :admin
 
 2. To define a role scoped to a resource instance
 
         user = User.find(2)
-        user.has_role "moderator", Forum.first
+        user.add_role :moderator, Forum.first
 
 3. To define a role scoped to a resource class
 
         user = User.find(3)
-        user.has_role "moderator", Forum
+        user.add_role :moderator, Forum
 
-4. Starting from rolify 2.1, ``grant`` is a method alias for ``has_role``
+4. Starting from rolify 2.1, ``grant`` is a method alias for ``add_role``
 
         user = User.find(4)
         user.grant "moderator", Forum.last
@@ -25,14 +25,14 @@
 1. To check if a user has a global role:
 
         user = User.find(1)
-        user.has_role "admin" # sets a global role
+        user.add_role "admin" # sets a global role
         user.has_role? "admin"
         => true
 
 2. To check if a user has a role scoped to a resource:
 
         user = User.find(2)
-        user.has_role "moderator", Forum.first # sets a role scoped to a resource
+        user.add_role "moderator", Forum.first # sets a role scoped to a resource
         user.has_role? "moderator", Forum.first
         => true
         user.has_role? "moderator", Forum.last
@@ -45,7 +45,7 @@
 3. To check if a user has a role scoped to a resource class:
 
         user = User.find(3)
-        user.has_role "moderator", Forum # sets a role scoped to a resource class
+        user.add_role "moderator", Forum # sets a role scoped to a resource class
         user.has_role? "moderator", Forum
         => true
         user.has_role? "moderator", Forum.first
@@ -60,7 +60,7 @@
 4. A global role has an implicit role for all resources:
 
         user = User.find(4)
-        user.has_role "moderator" # sets a global role
+        user.add_role "moderator" # sets a global role
         user.has_role? "moderator", Forum.first
         => true
         user.has_role? "moderator", Forum.last
@@ -93,10 +93,10 @@ that's it !
 ### Usage
 
         user = User.find(1)
-        user.has_role "admin" # sets a global role
+        user.add_role :admin # sets a global role
         user.is_admin?
         => true
-        user.has_role "moderator", Forum.first
+        user.add_role :moderator, Forum.first
         user.is_moderator_of? Forum.last
         => false
 
@@ -105,27 +105,27 @@ that's it !
 1. Check if the user has ALL specified roles
 
         user = User.find(1)
-        user.has_role "admin" # sets a global role
-        user.has_role "moderator", Forum.first # sets a role scoped to a resource instance
-        user.has_role "visitor", Forum # set a role scoped to a resource class
-        user.has_all_roles? "admin", { :name => "moderator", :resource => Forum.first }, { :name => "visitor", :resource => Forum }
+        user.add_role :admin # sets a global role
+        user.add_role :moderator, Forum.first # sets a role scoped to a resource instance
+        user.add_role :visitor, Forum # set a role scoped to a resource class
+        user.has_all_roles? "admin", { :name => :moderator, :resource => Forum.first }, { :name => "visitor", :resource => Forum }
         => true
-        user.has_all_roles? "admin", { :name => "moderator", :resource => Forum.last }
+        user.has_all_roles? :admin, { :name => :moderator, :resource => Forum.last }
         => false
-        user.has_all_roles? "god", { :name => "visitor", :resource => Forum }
+        user.has_all_roles? :god, { :name => :visitor, :resource => Forum }
         => false
 
 2. Check if the user has ANY of specified role
 
         user = User.find(1)
-        user.has_role "admin" # sets a global role
-        user.has_role "moderator", Forum.first # sets a role scoped to a resource
-        user.has_role "visitor", Forum # set a role scoped to a resource class
-        user.has_any_role? "admin", { :name => "moderator", :resource => Forum.first }, { :name => "visitor", :resource => Forum }
+        user.add_role :admin # sets a global role
+        user.add_role :moderator, Forum.first # sets a role scoped to a resource
+        user.add_role :"visitor, Forum # set a role scoped to a resource class
+        user.has_any_role? :admin, { :name => :moderator, :resource => Forum.first }, { :name => :visitor, :resource => Forum }
         => true
-        user.has_any_role? "admin", { :name => "moderator", :resource => Forum.last }
+        user.has_any_role? :admin, { :name => :moderator, :resource => Forum.last }
         => true
-        user.has_any_role? "god", { :name => "visitor", :resource => Forum }
+        user.has_any_role? :god, { :name => :visitor, :resource => Forum }
         => true
 
 ## Remove a role from a user
@@ -133,25 +133,25 @@ that's it !
 1. Remove a global role
 
         user = User.find(1)
-        user.has_no_role "admin"
+        user.has_no_role :admin
         => true # if user got a admin role
 
 2. Remove a role scoped to a resource instance
 
         user = User.find(2)
-        user.has_no_role "moderator", Forum.first
+        user.has_no_role :moderator, Forum.first
         => true # if user got a moderator role on Forum.first
 
 3. Remove a role scoped to a resource class
 
         user = User.find(3)
-        user.has_no_role "moderator", Forum
+        user.remove_role :moderator, Forum
         => true # if user got a moderator role on Forum or any instance of Forum
 
-4. Starting from rolify 2.1, ``revoke`` is a method alias for ``has_no_role``
+4. Starting from rolify 2.1, ``revoke`` is a method alias for ``remove_role``
 
         user = User.find(4)
-        user.revoke "moderator", Forum.first
+        user.revoke :moderator, Forum.first
 
 **Please note that**:
 
