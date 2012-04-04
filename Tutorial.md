@@ -62,7 +62,7 @@ end
 
 2. Add a role to the new User
 ```ruby
-> user.has_role :admin
+> user.add_role :admin
 ```
 
 3. Check if the user has admin rights
@@ -101,7 +101,7 @@ end
 
 * don't use ``can?`` method for class checking. Use rolify instead. so if you want to display a button or some info only if a user has a specific class role, use this:
 ```rhtml
-<% if user.has_role :moderator %>
+<% if user.has_role? :moderator %>
   ...
 <% end %>
 ```
