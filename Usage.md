@@ -1,36 +1,36 @@
 ## Add a role to a user
 
 1. To define a global role:
-
+```ruby
         user = User.find(1)
         user.add_role :admin
-
+```
 2. To define a role scoped to a resource instance
-
+```ruby
         user = User.find(2)
         user.add_role :moderator, Forum.first
-
+```
 3. To define a role scoped to a resource class
-
+```ruby
         user = User.find(3)
         user.add_role :moderator, Forum
-
+```
 4. Starting from rolify 2.1, ``grant`` is a method alias for ``add_role``
-
+```ruby
         user = User.find(4)
         user.grant "moderator", Forum.last
-
+```
 ## Check roles
 
 1. To check if a user has a global role:
-
+```ruby
         user = User.find(1)
         user.add_role "admin" # sets a global role
         user.has_role? "admin"
         => true
-
+```
 2. To check if a user has a role scoped to a resource:
-
+```ruby
         user = User.find(2)
         user.add_role "moderator", Forum.first # sets a role scoped to a resource
         user.has_role? "moderator", Forum.first
@@ -41,9 +41,9 @@
         => false # returns false because the role is not global
         user.has_role? "moderator", :any
         => true # returns true because the user has at least one moderator role
-
+```
 3. To check if a user has a role scoped to a resource class:
-
+```ruby
         user = User.find(3)
         user.add_role "moderator", Forum # sets a role scoped to a resource class
         user.has_role? "moderator", Forum
@@ -56,9 +56,9 @@
         => false
         user.has_role? "moderator", :any
         => true
-
+```
 4. A global role has an implicit role for all resources:
-
+```ruby
         user = User.find(4)
         user.add_role "moderator" # sets a global role
         user.has_role? "moderator", Forum.first
@@ -69,29 +69,29 @@
         => true
         user.has_role? "moderator", :any
         => true
-
+```
 ## Dynamic shortcuts
 
 To be able to use dynamic shortcuts, make sure it's enable in the initializer file (config/initializer/rolify.rb):
 
 ### Rolify 2.x and earlier
-
+```ruby
         Rolify.dynamic_shortcuts = true if defined?(Rails::Server) == true || defined?(Rails::Console) == true
-
+```
 And uncomment the `extend Rolify::Dynamic` line in the User class:
-
+```ruby
         extend Rolify::Dynamic
-
+```
 ### Rolify 3.x and later
-
+```ruby
         Rolify.configure do |c|
           c.use_dynamic_shortcuts
         end
-
+```
 that's it !
 
 ### Usage
-
+```ruby
         user = User.find(1)
         user.add_role :admin # sets a global role
         user.is_admin?
@@ -99,24 +99,24 @@ that's it !
         user.add_role :moderator, Forum.first
         user.is_moderator_of? Forum.last
         => false
-
+```
 ## Multiple roles checking
 
 1. Check if the user has ALL specified roles
-
+```ruby
         user = User.find(1)
         user.add_role :admin # sets a global role
         user.add_role :moderator, Forum.first # sets a role scoped to a resource instance
         user.add_role :visitor, Forum # set a role scoped to a resource class
-        user.has_all_roles? "admin", { :name => :moderator, :resource => Forum.first }, { :name => "visitor", :resource => Forum }
+        user.has_all_roles? "admin", { :name => :moderator, :resource => Forum.first }, { :name => :visitor, :resource => Forum }
         => true
         user.has_all_roles? :admin, { :name => :moderator, :resource => Forum.last }
         => false
         user.has_all_roles? :god, { :name => :visitor, :resource => Forum }
         => false
-
+```
 2. Check if the user has ANY of specified role
-
+```ruby
         user = User.find(1)
         user.add_role :admin # sets a global role
         user.add_role :moderator, Forum.first # sets a role scoped to a resource
@@ -127,33 +127,33 @@ that's it !
         => true
         user.has_any_role? :god, { :name => :visitor, :resource => Forum }
         => true
-
+```
 ## Remove a role from a user
 
 1. Remove a global role
-
+```ruby
         user = User.find(1)
-        user.has_no_role :admin
+        user.remove_role :admin
         => true # if user got a admin role
-
+```
 2. Remove a role scoped to a resource instance
-
+```ruby
         user = User.find(2)
-        user.has_no_role :moderator, Forum.first
+        user.remove_role :moderator, Forum.first
         => true # if user got a moderator role on Forum.first
-
+```
 3. Remove a role scoped to a resource class
-
+```ruby
         user = User.find(3)
         user.remove_role :moderator, Forum
         => true # if user got a moderator role on Forum or any instance of Forum
-
+```
 4. Starting from rolify 2.1, ``revoke`` is a method alias for ``remove_role``
-
+```ruby
         user = User.find(4)
         user.revoke :moderator, Forum.first
-
-**Please note that**:
+```
+**Please note**:
 
 * Trying to remove a global role whereas the user a role with the same name on a resource will remove that scoped role (whatever the scope is)
 * Trying to remove a class scoped role whereas the user an instance scoped role with the same name on a resource will remove that instance scoped role
@@ -165,15 +165,15 @@ that's it !
 Starting from rolify 3.0, you can search roles on instance level or class level resources.
 
 1. Instance level
-
+```ruby
         forum = Forum.first
         forum.roles
         # => [ list of roles that are only binded to forum instance ]
         forum.applied_roles
         # => [ list of roles binded to forum instance and to the Forum class ]
-
+```
 2. Class level
-
+```ruby
         Forum.with_role("admin")
         # => [ list of Forum instances that has role "admin" binded to it ] 
         Forum.with_role("admin", current_user)
@@ -185,5 +185,5 @@ Starting from rolify 3.0, you can search roles on instance level or class level 
         # => [ list of roles that binded to any Forum instance or to the Forum class with "admin" as a role name ]
         Forum.find_roles("admin", current_user)
         # => [ list of roles that binded to any Forum instance or to the Forum class with "admin" as a role name and belongs to current_user roles ]
-
+```
 Previous: [Configuration](https://github.com/EppO/rolify/wiki/Configuration)
