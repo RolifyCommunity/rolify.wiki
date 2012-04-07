@@ -19,6 +19,8 @@
 
     In that case, you need to explicitly put the Role and User classes as first and second arguments.
 
+    **If you upgraded from 3.0 and you use Mongoid, run again the generator to have the new version of the ``Role`` class.** including the indexes.
+
 2. Run the migration (only if you use ActiveRecord adapter, otherwise skip this step)
 
     Let’s migrate !
