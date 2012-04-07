@@ -35,6 +35,7 @@ gem 'rolify'
 1. Configure Devise as your needs. Follow [Devise README](https://github.com/plataformatec/devise/blob/master/README.rdoc) for any details
 
 2. Edit the Ability model class, add these lines in the initialize method:
+
 ```ruby
 if user.has_role? :admin
   can :manage, :all
@@ -44,6 +45,7 @@ end
 ```
 
 3. Use the resourcify method in all models you want to put a role on. For example, if we have the Forum model:
+
 ```ruby
 class Forum < ActiveRecord::Base
   resourcify
@@ -53,6 +55,7 @@ end
 # Usage
 
 1. Create a User using `rails console`
+
 ```ruby
 > user = User.new
 > user.email = "anyemail@ddress.com"
@@ -61,11 +64,13 @@ end
 ```
 
 2. Add a role to the new User
+
 ```ruby
 > user.add_role :admin
 ```
 
 3. Check if the user has admin rights
+
 ```ruby
 > ability = Ability.new(user)
 > ability.can? :manage, :all
@@ -76,6 +81,7 @@ end
 
 If you want to use class scoped role with CanCan, it's a bit tricky. Currently in CanCan 1.x, you cannot  mix instance and class checking, because the two are OR-ed and class checking skips the hash of conditions (see https://github.com/ryanb/cancan/wiki/Checking-Abilities for more details). 
 Let's take this ability class example:
+
 ```ruby
 if user.has_role? :admin
   can :manage, :all
@@ -85,10 +91,12 @@ else
   can :write, Forum, :id => Forum.with_role(:moderator, user)
 end
 ```
+
 This **won't** work as you expect, because the last ``:write`` clause will always return ``true`` if you ask ``ability.can? :write, Forum``, even if your user has only a role an on instance of Forum.
 But you can use some workarounds: 
 
 * don't use the class scoped role for an instance. That means, you will need class scoped only roles and instance scoped only roles separated. In that case, it's better to use different action names like:
+
 ```ruby
 if user.has_role? :admin
   can :manage, :all
@@ -100,12 +108,15 @@ end
 ```
 
 * don't use ``can?`` method for class checking. Use rolify instead. so if you want to display a button or some info only if a user has a specific class role, use this:
+
 ```rhtml
 <% if user.has_role? :moderator %>
   ...
 <% end %>
 ```
+
 and for the instance scoped roles, you still are able to use the ``Ability`` class:
+
 ```ruby
 if user.has_role? :admin
   can :manage, :all
@@ -114,4 +125,5 @@ else
   can :write, Forum, :id => Forum.with_role(:moderator, user)
 end
 ```
+
 Please note that the ``with_role`` method allows us to restrict the Forum instances the user has a role on. It's provided by rolify library using ``resourcify`` method on the ``Forum`` class.
