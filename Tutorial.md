@@ -79,7 +79,7 @@ end
 
 # Advanced Usage
 
-If you want to use class scoped role with CanCan, it's a bit tricky. Currently in CanCan 1.x, you cannot  mix instance and class checking, because the two are OR-ed and class checking skips the hash of conditions (see https://github.com/ryanb/cancan/wiki/Checking-Abilities for more details). 
+If you want to use class scoped role with CanCan, it's a bit tricky. Currently in CanCan 1.x, you cannot  mix instance and class checking, because the two are OR-ed and class checking skips the hash of conditions (see [https://github.com/ryanb/cancan/wiki/Checking-Abilities](https://github.com/ryanb/cancan/wiki/Checking-Abilities) for more details). 
 Let's take this ability class example:
 
 ```ruby
