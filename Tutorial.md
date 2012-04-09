@@ -88,7 +88,7 @@ if user.has_role? :admin
 else
   can :read, Forum
   can :write, Forum if user.has_role?(:moderator, Forum)
-  can :write, Forum, :id => Forum.with_role(:moderator, user)
+  can :write, Forum, :id => Forum.with_role(:moderator, user).map{ |forum| forum.id }
 end
 ```
 
@@ -103,7 +103,7 @@ if user.has_role? :admin
 else
   can :read, Forum
   can :manage, Forum if user.has_role?(:manager, Forum)
-  can :write, Forum, :id => Forum.with_role(:moderator, user)
+  can :write, Forum, :id => Forum.with_role(:moderator, user).map{ |forum| forum.id }
 end
 ```
 
@@ -122,7 +122,7 @@ if user.has_role? :admin
   can :manage, :all
 else
   can :read, Forum
-  can :write, Forum, :id => Forum.with_role(:moderator, user)
+  can :write, Forum, :id => Forum.with_role(:moderator, user).map{ |forum| forum.id }
 end
 ```
 
