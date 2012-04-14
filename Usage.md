@@ -1,21 +1,25 @@
 ## Add a role to a user
 
 1. To define a global role:
+
 ```ruby
         user = User.find(1)
         user.add_role :admin
 ```
 2. To define a role scoped to a resource instance
+
 ```ruby
         user = User.find(2)
         user.add_role :moderator, Forum.first
 ```
 3. To define a role scoped to a resource class
+
 ```ruby
         user = User.find(3)
         user.add_role :moderator, Forum
 ```
 4. Starting from rolify 2.1, ``grant`` is a method alias for ``add_role``
+
 ```ruby
         user = User.find(4)
         user.grant :moderator, Forum.last
@@ -24,6 +28,7 @@
 ## Check roles
 
 1. To check if a user has a global role:
+
 ```ruby
         user = User.find(1)
         user.add_role :admin # sets a global role
@@ -31,6 +36,7 @@
         => true
 ```
 2. To check if a user has a role scoped to a resource:
+
 ```ruby
         user = User.find(2)
         user.add_role :moderator, Forum.first # sets a role scoped to a resource
@@ -44,6 +50,7 @@
         => true # returns true because the user has at least one moderator role
 ```
 3. To check if a user has a role scoped to a resource class:
+
 ```ruby
         user = User.find(3)
         user.add_role :moderator, Forum # sets a role scoped to a resource class
@@ -59,6 +66,7 @@
         => true
 ```
 4. A global role has an implicit role for all resources:
+
 ```ruby
         user = User.find(4)
         user.add_role :moderator # sets a global role
@@ -77,14 +85,17 @@
 To be able to use dynamic shortcuts, make sure it's enable in the initializer file (config/initializer/rolify.rb):
 
 ### Rolify 2.x and earlier
+
 ```ruby
         Rolify.dynamic_shortcuts = true if defined?(Rails::Server) == true || defined?(Rails::Console) == true
 ```
 And uncomment the `extend Rolify::Dynamic` line in the User class:
+
 ```ruby
         extend Rolify::Dynamic
 ```
 ### Rolify 3.x and later
+
 ```ruby
         Rolify.configure do |c|
           c.use_dynamic_shortcuts
@@ -93,6 +104,7 @@ And uncomment the `extend Rolify::Dynamic` line in the User class:
 that's it !
 
 ### Usage
+
 ```ruby
         user = User.find(1)
         user.add_role :admin # sets a global role
@@ -106,6 +118,7 @@ that's it !
 ## Multiple roles checking
 
 1. Check if the user has ALL specified roles
+
 ```ruby
         user = User.find(1)
         user.add_role :admin # sets a global role
@@ -119,6 +132,7 @@ that's it !
         => false
 ```
 2. Check if the user has ANY of specified role
+
 ```ruby
         user = User.find(1)
         user.add_role :admin # sets a global role
@@ -135,24 +149,28 @@ that's it !
 ## Remove a role from a user
 
 1. Remove a global role
+
 ```ruby
         user = User.find(1)
         user.remove_role :admin
         => true # if user got a admin role
 ```
 2. Remove a role scoped to a resource instance
+
 ```ruby
         user = User.find(2)
         user.remove_role :moderator, Forum.first
         => true # if user got a moderator role on Forum.first
 ```
 3. Remove a role scoped to a resource class
+
 ```ruby
         user = User.find(3)
         user.remove_role :moderator, Forum
         => true # if user got a moderator role on Forum or any instance of Forum
 ```
 4. Starting from rolify 2.1, ``revoke`` is a method alias for ``remove_role``
+
 ```ruby
         user = User.find(4)
         user.revoke :moderator, Forum.first
@@ -170,6 +188,7 @@ that's it !
 Starting from rolify 3.0, you can search roles on instance level or class level resources.
 
 1. Instance level
+
 ```ruby
         forum = Forum.first
         forum.roles
@@ -178,6 +197,7 @@ Starting from rolify 3.0, you can search roles on instance level or class level 
         # => [ list of roles binded to forum instance and to the Forum class ]
 ```
 2. Class level
+
 ```ruby
         Forum.with_role(:admin)
         # => [ list of Forum instances that has role "admin" binded to it ] 
