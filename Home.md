@@ -8,3 +8,4 @@
 ### Tutorial
 
 * [[Devise + CanCan + rolify|Tutorial]] : put some spice in your authentication/authorization stack !
+* [Extra detailed tutorial showing how to integrate Devise with CanCan and rolify using Twitter Bootstrap(http://railsapps.github.com/tutorial-rails-bootstrap-devise-cancan.html)
