@@ -11,6 +11,7 @@ For example:
 ```ruby
 class User
   include Mongoid::Document
+  extend Rolify
   rolify
 end
 ```
