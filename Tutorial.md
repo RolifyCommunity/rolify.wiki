@@ -66,7 +66,7 @@ end
 2. Add a role to the new User
 
 ```ruby
-> user.add_role :admin
+> user.add_role "admin"
 ```
 
 3. Check if the user has admin rights
