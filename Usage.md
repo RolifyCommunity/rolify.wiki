@@ -183,7 +183,7 @@ that's it !
 * Trying to remove a role scoped to a resource class whereas the user has a global role won't remove it
 * Trying to remove a role scoped to a resource instance whereas the user has a global role won't remove it
 
-## Resource role querying
+## Resource role queries
 
 Starting from rolify 3.0, you can search roles on instance level or class level resources.
 
