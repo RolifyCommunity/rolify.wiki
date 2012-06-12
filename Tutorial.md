@@ -32,7 +32,7 @@ gem 'rolify'
 
 # Configuration
 
-1. Configure Devise as your needs. Follow [Devise README](https://github.com/plataformatec/devise/blob/master/README.rdoc) for any details
+1. Configure Devise as your needs. Follow [Devise README](https://github.com/plataformatec/devise/blob/master/README.md) for any details
 
 2. Edit the Ability model class, add these lines in the initialize method:
 
