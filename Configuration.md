@@ -27,4 +27,25 @@
 
         rake db:migrate
 
+## Configure your resource models
+
+In all the resource models you want to apply roles on, add ``resourcify`` method to the class to provide resource role queries.
+
+For example, for an ``ActiveRecord`` class, just add:
+
+```ruby
+class Forum < ActiveRecord::Base
+  resourcify
+end
+```
+
+For a ``Mongoid`` class, add it after ``Mongoid::Document`` include:
+
+```ruby
+class Forum
+  include Mongoid::Document
+  resourcify
+end
+```
+
 Previous: [Installation](https://github.com/EppO/rolify/wiki/Installation) | Next: [Usage](https://github.com/EppO/rolify/wiki/Usage)
