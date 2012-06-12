@@ -25,7 +25,7 @@
         user.grant :moderator, Forum.last
     ```
 
-## Check roles
+## Role queries
 
 1. To check if a user has a global role:
 
