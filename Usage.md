@@ -115,7 +115,7 @@ that's it !
         => false
 ```
 
-## Multiple roles checking
+## Multiple role checking
 
 1. Check if the user has ALL specified roles
 
@@ -123,7 +123,7 @@ that's it !
         user = User.find(1)
         user.add_role :admin # sets a global role
         user.add_role :moderator, Forum.first # sets a role scoped to a resource instance
-        user.add_role :visitor, Forum # set a role scoped to a resource class
+        user.add_role :visitor, Forum # sets a role scoped to a resource class
         user.has_all_roles? :admin, { :name => :moderator, :resource => Forum.first }, { :name => :visitor, :resource => Forum }
         => true
         user.has_all_roles? :admin, { :name => :moderator, :resource => Forum.last }
@@ -131,7 +131,7 @@ that's it !
         user.has_all_roles? :god, { :name => :visitor, :resource => Forum }
         => false
     ```
-2. Check if the user has ANY of specified role
+2. Check if the user has ANY of the specified role(s)
 
     ```ruby
         user = User.find(1)
@@ -153,21 +153,21 @@ that's it !
     ```ruby
         user = User.find(1)
         user.remove_role :admin
-        => true # if user got a admin role
+        => true # if user previously had an admin role
     ```
 2. Remove a role scoped to a resource instance
 
     ```ruby
         user = User.find(2)
         user.remove_role :moderator, Forum.first
-        => true # if user got a moderator role on Forum.first
+        => true # if user previously had a moderator role on Forum.first
     ```
 3. Remove a role scoped to a resource class
 
     ```ruby
         user = User.find(3)
         user.remove_role :moderator, Forum
-        => true # if user got a moderator role on Forum or any instance of Forum
+        => true # if user previously had a moderator role on Forum or any instance of Forum
     ```
 4. Starting from rolify 2.1, ``revoke`` is a method alias for ``remove_role``
 
@@ -178,38 +178,38 @@ that's it !
 
 **Please note**:
 
-* Trying to remove a global role whereas the user a role with the same name on a resource will remove that scoped role (whatever the scope is)
-* Trying to remove a class scoped role whereas the user an instance scoped role with the same name on a resource will remove that instance scoped role
-* Trying to remove a role scoped to a resource class whereas the user has a global role won't remove it
-* Trying to remove a role scoped to a resource instance whereas the user has a global role won't remove it
+* Trying to remove a global role where the user has a role with the same name on a resource will remove that scoped role (whatever the scope is)
+* Trying to remove a class scoped role where the user has an instance scoped role with the same name on a resource will remove that instance scoped role
+* Trying to remove a role scoped to a resource class where the user has a global role won't remove it
+* Trying to remove a role scoped to a resource instance where the user has a global role won't remove it
 
 ## Resource role queries
 
-Starting from rolify 3.0, you can search roles on instance level or class level resources.
+Starting with rolify 3.0, you can search roles on instance level or class level resources.
 
 1. Instance level
 
     ```ruby
         forum = Forum.first
         forum.roles
-        # => [ list of roles that are only binded to forum instance ]
+        # => [ list of roles that are only bound to a forum instance ]
         forum.applied_roles
-        # => [ list of roles binded to forum instance and to the Forum class ]
+        # => [ list of roles bound to a forum instance and to the Forum class ]
     ```
 2. Class level
 
     ```ruby
         Forum.with_role(:admin)
-        # => [ list of Forum instances that has role "admin" binded to it ] 
+        # => [ list of Forum instances that has the role "admin" bound to it ] 
         Forum.with_role(:admin, current_user)
-        # => [ list of Forum instances that has role "admin" binded to it and belongs to current_user roles ]
+        # => [ list of Forum instances that has the role "admin" bound to it and belongs to current_user roles ]
         
         Forum.find_roles
-        # => [ list of roles that binded to any Forum instance or to the Forum class ]
+        # => [ list of roles that are bound to any Forum instance or to the Forum class ]
         Forum.find_roles(:admin)
-        # => [ list of roles that binded to any Forum instance or to the Forum class with "admin" as a role name ]
+        # => [ list of roles that are bound to any Forum instance or to the Forum class with "admin" as a role name ]
         Forum.find_roles(:admin, current_user)
-        # => [ list of roles that binded to any Forum instance or to the Forum class with "admin" as a role name and belongs to current_user roles ]
+        # => [ list of roles that are bound to any Forum instance or to the Forum class with "admin" as a role name and belongs to current_user roles ]
     ```
 
 Previous: [Configuration](https://github.com/EppO/rolify/wiki/Configuration)
