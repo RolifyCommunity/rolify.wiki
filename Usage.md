@@ -155,6 +155,12 @@ that's it !
         user.remove_role :admin
         => true # if user previously had an admin role
     ```
+or (in case you get errors with the above method)
+    ```ruby
+        user = User.find(1)
+        user.remove_role "admin"
+        => true # if user previously had an admin role
+    ```
 2. Remove a role scoped to a resource instance
 
     ```ruby
