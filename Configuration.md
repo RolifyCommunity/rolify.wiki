@@ -23,13 +23,13 @@
 
 3. If you want to use dynamic shortcut methods, uncomment the line in ``config/initializers/rolify.rb``
 
-```ruby
+  ```ruby
   # Dynamic shortcuts for User class (user.is_admin? like methods). Default is: false
   # Enable this feature _after_ running rake db:migrate as it relies on the roles table
   config.use_dynamic_shortcuts
-```
+  ```
 
-**Starting from rolify v2, dynamic shortcuts are disabled by default.**
+  **Starting from rolify v2, dynamic shortcuts are disabled by default.**
 
 ## Configure your resource models
 
