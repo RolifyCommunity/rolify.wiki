@@ -7,12 +7,6 @@
 
     Role and User classes are the default. You can omit them. Depending of your needs, you can specify any Role class name you want. This is completly a new file so any name can do the job. For the User class name, you would probably use the one provided by your authentication solution. rolify just adds a class methods inside existing User class.
 
-    You can also enable dynamic shortcut methods usage by adding ``--dynamic-shortcuts`` like this: 
-
-        rails g rolify:role Role User --dynamic_shortcuts
-
-    `*`**Starting from rolify v2, dynamic shortcuts are disabled by default.**
-
     Starting from rolify 3.0, if you want to use Mongoid instead of ActiveRecord, put it as third argument of the generator:
 
         rails g rolify:role Role User mongoid
@@ -26,6 +20,16 @@
     Let’s migrate !
 
         rake db:migrate
+
+3. If you want to use dynamic shortcut methods, uncomment the line in ``config/initializers/rolify.rb``
+
+```ruby
+  # Dynamic shortcuts for User class (user.is_admin? like methods). Default is: false
+  # Enable this feature _after_ running rake db:migrate as it relies on the roles table
+  config.use_dynamic_shortcuts
+```
+
+**Starting from rolify v2, dynamic shortcuts are disabled by default.**
 
 ## Configure your resource models
 
