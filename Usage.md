@@ -82,28 +82,7 @@
 
 ## Dynamic shortcuts
 
-To be able to use dynamic shortcuts, make sure it's enable in the initializer file (config/initializer/rolify.rb):
-
-### Rolify 2.x and earlier
-
-```ruby
-        Rolify.dynamic_shortcuts = true if defined?(Rails::Server) == true || defined?(Rails::Console) == true
-```
-And uncomment the `extend Rolify::Dynamic` line in the User class:
-
-```ruby
-        extend Rolify::Dynamic
-```
-### Rolify 3.x and later
-
-```ruby
-        Rolify.configure do |c|
-          c.use_dynamic_shortcuts
-        end
-```
-that's it !
-
-### Usage
+**To be able to use dynamic shortcuts, you have to [enable it](Configuration#wiki-dynamic_shortcuts) first.**
 
 ```ruby
         user = User.find(1)
