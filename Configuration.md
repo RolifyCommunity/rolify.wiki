@@ -21,7 +21,7 @@
 
         rake db:migrate
 
-3. If you want to use dynamic shortcut methods, uncomment the line in ``config/initializers/rolify.rb``
+3. <p id="dynamic_shortcuts">If you want to use dynamic shortcut methods, uncomment the line in ``config/initializers/rolify.rb``</p> 
 
   ```ruby
   # Dynamic shortcuts for User class (user.is_admin? like methods). Default is: false
