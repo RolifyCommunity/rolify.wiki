@@ -59,7 +59,7 @@ class Post < ActiveRecord::Base
   belongs_to :author, class_name: 'User'
 end
 ```
-4. `include Authority::UserAbilities` in your User class (to add methods like `can_update?`) and `include Authority::Abilities` in your models (to add methods like `updatable_by?`, which will delegate to ApplicationAuthorizer by default.
+4. `include Authority::UserAbilities` in your User class (to add methods like `can_update?`) and `include Authority::Abilities` in your models (to add methods like `updatable_by?`), which will delegate to ApplicationAuthorizer unless you specify a different authorizer class.
 
 ```ruby
 class User < ActiveRecord::Base
