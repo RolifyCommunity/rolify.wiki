@@ -110,6 +110,7 @@ end
 > post.name = 'Test Post'
 > post.content = 'Nothing to see here'
 > post.save
+```
 
 3. Check who can update this post.
 
@@ -118,3 +119,7 @@ end
 > alice.can_update?(post) #=> true; she is an admin
 > cathy.can_update?(post) #=> false
 ```
+
+# Configure Authority
+
+Authority provides ways to add enforcement of user authorization to your controllers. You can also configure which adjectives (like 'updatable_by?') and which verbs (like 'can_update?) are available in your system. For more info, see the [Authority README](http://github.com/nathanl/authority).
