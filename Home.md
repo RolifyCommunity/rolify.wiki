@@ -5,7 +5,7 @@
 * [[Usage]]
 * [[FAQ]]
 
-### Tutorial
+### <span id="tutorials">Tutorials</span>
 
 * [[Devise + CanCan + rolify|Tutorial]] - put some spice in your authentication/authorization stack !
 * [[Devise + Authority + rolify|Using rolify with Devise and Authority]] - An alternate combination
