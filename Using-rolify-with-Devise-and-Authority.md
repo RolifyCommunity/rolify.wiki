@@ -3,9 +3,9 @@
 This Tutorial shows you how to setup a [Rails >=3.1](http://rubyonrails.org/) application with a strong and flexible authentication/authorization stack using [Devise](https://github.com/plataformatec/devise), [Authority](https://github.com/nathanl/authority) and [rolify](https://github.com/EppO/rolify) (3.0 and later).
 
 The basic idea is:
-* **Devise** provides authentication: lets users sign up and sign in, so that you know who they are.
-* **rolify** helps you assign roles to users and check which roles they have.
-* **Authority** helps you use those roles, or any other logic you like (user points, info from a single sign on app, etc) to control who can do what.
+* **Devise** ([README](http://github.com/plataformatec/devise)) provides authentication: lets users sign up and sign in, so that you know who they are.
+* **rolify** ([README](http://github.com/EppO/rolify)) helps you assign roles to users and check which roles they have.
+* **Authority** ([README](http://github.com/nathanl/authority)) helps you use those roles, or any other logic you like (user points, info from a single sign on app, etc) to control who can do what.
 
 # Installation
 
@@ -37,9 +37,9 @@ gem 'rolify'
 
 # Configuration
 
-1. Configure Devise according to your needs. Follow [Devise README](https://github.com/plataformatec/devise/blob/master/README.md) for any details
+1. Configure Devise according to your needs. Follow the [Devise README](https://github.com/plataformatec/devise/blob/master/README.md) for details.
 
-2. Edit the ApplicationAuthorizer, updating the `default` method to check for the admin role:
+2. Edit the ApplicationAuthorizer (created by authority), updating the `default` method to check for the admin role:
 
 ```ruby
   def self.default(adjective, user)
@@ -56,7 +56,7 @@ This represents that all actions require the admin role by default. You can then
   end
 ```
 
-3. Use the resourcify method in all models you want to put a role on. For example, if we have the Post model:
+3. Use rolify's `resourcify` method in all models you want to put a role on. For example, if we have the Post model:
 
 ```ruby
 class Post < ActiveRecord::Base
