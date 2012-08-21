@@ -1,6 +1,11 @@
 # Devise + Authority + rolify Tutorial
 
-This Tutorial shows you how to setup a [Rails >=3.1](http://rubyonrails.org/) application with a strong and flexible authentication/authorization stack using [Devise](https://github.com/plataformatec/devise), [Authority](https://github.com/nathanl/authority) and [rolify](https://github.com/EppO/rolify) (3.0 and later)
+This Tutorial shows you how to setup a [Rails >=3.1](http://rubyonrails.org/) application with a strong and flexible authentication/authorization stack using [Devise](https://github.com/plataformatec/devise), [Authority](https://github.com/nathanl/authority) and [rolify](https://github.com/EppO/rolify) (3.0 and later).
+
+The basic idea is:
+* Devise provides authentication: lets users sign up and sign in so you know who they are
+* rolify helps you assign roles to users and check which roles they have
+* Authority helps you use those roles, or any other logic you like (user points, info from a single sign on app, etc) to decide who can do what
 
 # Installation
 
