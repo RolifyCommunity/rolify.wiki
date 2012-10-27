@@ -68,7 +68,7 @@ end
 
 ```ruby
 class User < ActiveRecord::Base
-  include Authority::UserAbiltiies
+  include Authority::UserAbilities
   has_many :posts, foreign_key: :author_id
 end
 
