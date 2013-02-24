@@ -3,9 +3,9 @@
 1. Generate Role model
     First, create your Role model and migration file using this generator:
     
-        rails g rolify:role Role User
+        rails g rolify:role ROLE USER
 
-    Role and User classes are the default. You can omit them. Depending of your needs, you can specify any Role class name you want. This is completly a new file so any name can do the job. For the User class name, you would probably use the one provided by your authentication solution. rolify just adds a class methods inside existing User class.
+    If you omit ROLE and/or USER, rolify will use the default classes Role and User. Depending of your needs, you can specify any ROLE class name you want. For the USER class name, you should probably use the one provided by your authentication solution, rolify just adds a class methods inside existing USER class.
 
     Starting from rolify 3.0, if you want to use Mongoid instead of ActiveRecord, put it as third argument of the generator:
 
@@ -31,6 +31,30 @@
 
   **Starting from rolify v2, dynamic shortcuts are disabled by default.**
 
+## Configure your user model
+
+This gem adds the rolify method to your User class. You can also specify optional callbacks* on the user for when roles are added or removed:
+  
+  ```ruby
+  class User < ActiveRecord::Base
+    rolify :role_cname => 'Class', :before_add => :before_add_method
+
+    def :before_add_method(role)
+      # do something before it gets added
+    end
+  end
+  ```
+You'll need to specify ``:role_cname`` if you created another class to handle roles instead of the default one (Role). The same goes to ``resourcify`` method.
+
+The rolify method accepts the following callback options:
+
+* ``before_add``
+* ``after_add``
+* ``before_remove``
+* ``after_remove``
+
+*PLEASE NOTE: when defining callback methods you must specify role argument, otherwise you'll get ``ArgumentError: wrong number of arguments (1 for 0)``. Callbacks are currently only supported using ActiveRecord ORM. Mongoid will support association callbacks in its 3.1 release (Mongoid current version is 3.0.x)
+
 ## Configure your resource models
 
 In all the resource models you want to apply roles on, add ``resourcify`` method to the class to provide resource role queries.
@@ -39,9 +63,11 @@ For example, for an ``ActiveRecord`` class, just add:
 
 ```ruby
 class Forum < ActiveRecord::Base
-  resourcify
+  resourcify :role_cname => 'Class'
 end
 ```
+
+You'll need to specify ``:role_cname`` if you created another class to handle roles instead of the default one (Role). The same goes to ``rolify`` method.
 
 For a ``Mongoid`` class, add it after ``Mongoid::Document`` include:
 
