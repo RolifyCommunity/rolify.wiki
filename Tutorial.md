@@ -88,7 +88,7 @@ if user.has_role? :admin
 else
   can :read, Forum
   can :write, Forum if user.has_role?(:moderator, Forum)
-  can :write, Forum, :id => Forum.with_role(:moderator, user).map{ |forum| forum.id }
+  can :write, Forum, :id => Forum.with_role(:moderator, user).map(&:id)
 end
 ```
 
