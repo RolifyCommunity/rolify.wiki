@@ -39,7 +39,7 @@ This gem adds the rolify method to your User class. You can also specify optiona
   class User < ActiveRecord::Base
     rolify :role_cname => 'Class', :before_add => :before_add_method
 
-    def :before_add_method(role)
+    def before_add_method(role)
       # do something before it gets added
     end
   end
