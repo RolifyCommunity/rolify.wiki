@@ -1,15 +1,17 @@
-## Using rolify's generator
+For rolify <= 3.2, [read this](rolify-3.2-and-older)
+
+## Using rolify's generator _(rolify 3.3 and earlier)_
 
 1. Generate Role model
     First, create your Role model and migration file using this generator:
     
-        rails g rolify:role ROLE USER
+        rails g rolify ROLE USER
 
     If you omit ROLE and/or USER, rolify will use the default classes Role and User. Depending of your needs, you can specify any ROLE class name you want. For the USER class name, you should probably use the one provided by your authentication solution, rolify just adds a class methods inside existing USER class.
 
-    Starting from rolify 3.0, if you want to use Mongoid instead of ActiveRecord, put it as third argument of the generator:
+    If you want to use Mongoid instead of ActiveRecord, put it as third argument of the generator:
 
-        rails g rolify:role Role User mongoid
+        rails g rolify:role Role User -o mongoid
 
     In that case, you need to explicitly put the Role and User classes as first and second arguments.
 
