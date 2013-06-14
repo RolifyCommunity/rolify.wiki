@@ -7,13 +7,13 @@ For rolify <= 3.2, [read this](rolify-3.2-and-older)
     
         rails g rolify ROLE USER
 
-    If you omit ROLE and/or USER, rolify will use the default classes Role and User. Depending of your needs, you can specify any ROLE class name you want. For the USER class name, you should probably use the one provided by your authentication solution, rolify just adds a class methods inside existing USER class.
+    ROLE argument is mandatory, USER is optional. If you omit USER, rolify will use the default class ``User``. Depending of your needs, you can specify any ROLE class name you want. For the USER class name, you should probably use the one provided by your authentication solution, rolify just adds a class method inside an existing USER class.
 
     If you want to use Mongoid instead of ActiveRecord, put it as third argument of the generator:
 
-        rails g rolify:role Role User -o mongoid
+        rails g rolify Role User -o mongoid
 
-    In that case, you need to explicitly put the Role and User classes as first and second arguments.
+    By default, ActiveRecord adapter is used.
 
     **If you upgraded from 3.0 and you use Mongoid, run again the generator to have the new version of the ``Role`` class.** including the indexes.
 
