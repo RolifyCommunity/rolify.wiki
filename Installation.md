@@ -1,4 +1,4 @@
-In Rails 3, add this to your Gemfile and run the bundle command.
+In Rails >= 3.x, add this to your Gemfile and run the bundle command.
 
     gem "rolify"
 
