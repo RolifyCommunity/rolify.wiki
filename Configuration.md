@@ -1,4 +1,4 @@
-For rolify <= 3.2, [read this](rolify-3.2-and-older)
+**For rolify <= 3.2, [read this](rolify-3.2-and-older)**
 
 ## Using rolify's generator _(rolify 3.3 and earlier)_
 
