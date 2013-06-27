@@ -1,5 +1,10 @@
 # Frequently asked questions 
 
+* [When I start Rails using server, console, whatever, I get this error: ](#when-i-start-rails-using-server-console-whatever-i-get-this-error)
+* [Is it possible to manage 2 sets : Role and AdminRole ?](#is-it-possible-to-manage-2-sets--role-and-adminrole-)
+* [Why rolify doesn't support ruby 1.8](#why-rolify-doesnt-support-ruby-18-) ?
+* [Does rolify support Single Table Inheritance (STI)](#does-rolify-support-sti-) ?
+
 ## When I start Rails using server, console, whatever, I get this error: 
 
 ```console
