@@ -168,6 +168,29 @@ or (in case you get errors with the above method)
 * Trying to remove a role scoped to a resource class where the user has a global role won't remove it
 * Trying to remove a role scoped to a resource instance where the user has a global role won't remove it
 
+## Finders methods
+
+1. Find users having a specific role
+
+    ```ruby
+        User.with_role :admin
+        # => [ list of users that has admin role ]
+    ```
+
+2. Find users having _all_ specified roles. Use a hash for resource scoped role
+
+    ```ruby
+        User.with_all_roles :admin, { :name => :moderator, :resource => Forum }
+        # => [ list of users that has admin _and_ moderator of forum roles ]
+    ```
+
+3. Find users having _any_ specified roles. Use a hash too for resource scoped role
+
+    ```ruby
+        User.with_any_role :admin, { :name => :moderator, :resource => Forum.last }
+        # => [ list of users that has admin _or_ moderator of the last forum roles ]
+    ```
+
 ## Resource role queries
 
 Starting with rolify 3.0, you can search roles on instance level or class level resources.
