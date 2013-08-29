@@ -21,6 +21,16 @@ end
 ```
 If you are using ActiveRecord, you should not get this error, please [fill a bug](https://github.com/EppO/rolify/issues/new)
 
+***
+```console
+method_missing': undefined local variable or method scopify' for #Class:0x007ff921536890 (NameError)
+```
+
+If you get this error, you're probably using ``less-rails`` gem, there is a conflict in the less-rails railtie with rolify's one. In the meantime, add this to your ``application.rb``:
+```ruby
+require 'rolify/railtie'
+```
+
 ---
 ## Is it possible to manage 2 sets : Role and AdminRole ?
 
