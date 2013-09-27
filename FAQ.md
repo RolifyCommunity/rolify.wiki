@@ -44,7 +44,7 @@ In ``User`` class, you just have to put ``rolify`` method in it
 In ``AdminUser`` class, you would add: ``rolify :role_cname => "AdminRole"`` to make it work
 
 ---
-## Why rolify doesn't support ruby 1.8 ?
+## Why doesn't rolify support ruby 1.8 ?
 
 Mongoid >= 2.0 requires ruby 1.9, that's why rolify dropped ruby 1.8 support to maintain the dependency. Moreover, upcoming Rails 4.0 will drop ruby 1.8 support too. Although rolify doesn't necessarily use ruby 1.9 specific features or syntax, I quit enforcing the compatibility for these 2 reasons.
 In the case you _have_ to use 1.8 for whatever reason, this [repository](https://github.com/softcraft-development/rolify/tree/e2eaa7af682583a9452c51a2690e5d82b84fd79d) hosts a fork of rolify supporting ruby 1.8. Don't expect it to be maintained heavily tho.
