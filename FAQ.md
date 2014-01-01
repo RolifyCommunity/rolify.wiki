@@ -51,14 +51,20 @@ In this case you will have to call ``resourcify`` and ``rolify`` on the same mod
 
 ```ruby
 resourcify
-rolify :role_cname => "Plan"
+rolify role_cname: "Plan"
 ```
 
 However, this order will not:
 
 ```ruby
-rolify :role_cname => "Plan"
+rolify role_cname: "Plan"
 resourcify
+```
+
+Finally, if you want to use a class as a resource for a rolify class called anything but the default, you'll need to specify it in your call:
+
+```ruby
+resourcify association_name: :plans
 ```
 
 ---
