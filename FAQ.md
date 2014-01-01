@@ -1,7 +1,7 @@
 # Frequently asked questions 
 
 * [When I start Rails using server, console, whatever, I get this error: ](https://github.com/EppO/rolify/wiki/FAQ#when-i-start-rails-using-server-console-whatever-i-get-this-error)
-* [Is it possible to manage 2 sets : Role and AdminRole ?](https://github.com/EppO/rolify/wiki/FAQ#is-it-possible-to-manage-2-sets--role-and-adminrole-)
+* [Is it possible to have two different sets of roles in one application?](https://github.com/EppO/rolify/wiki/FAQ#is-it-possible-to-have-two-different-sets-of-roles-in-one-application-)
 * [Why rolify doesn't support ruby 1.8 ?](https://github.com/EppO/rolify/wiki/FAQ#why-rolify-doesnt-support-ruby-18-)
 * [Does rolify support Single Table Inheritance (STI) ?](https://github.com/EppO/rolify/wiki/FAQ#does-rolify-support-sti-)
 
@@ -32,7 +32,7 @@ require 'rolify/railtie'
 ```
 
 ---
-## Is it possible to have two different sets of roles - for example, Role and AdminRole?
+## Is it possible to have two different sets of roles in one application?
 
 If you have two different ``User`` classes, let's say ``User`` and ``AdminUser``, yes it is.
 To make it work, you'll also need two ``Role`` classes (``Role`` and ``AdminRole``), and therefore two tables in the database (and two migration files if you're using ActiveRecord). To make it easier, just run the generator twice:
