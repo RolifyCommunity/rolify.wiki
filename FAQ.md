@@ -32,16 +32,30 @@ require 'rolify/railtie'
 ```
 
 ---
-## Is it possible to manage 2 sets : Role and AdminRole ?
+## Is it possible to have two different sets of roles - for example, Role and AdminRole?
 
-If you have 2 different ``User`` classes, let's say ``User`` and ``AdminUser``, yes it is.
-To make it work, you need 2 ``Role`` classes (``Role`` and ``AdminRole``), so 2 tables in the database (so 2 migration files if you use ActiveRecord). To make it easier, just run the generator twice:
+If you have two different ``User`` classes, let's say ``User`` and ``AdminUser``, yes it is.
+To make it work, you'll also need two ``Role`` classes (``Role`` and ``AdminRole``), and therefore two tables in the database (and two migration files if you're using ActiveRecord). To make it easier, just run the generator twice:
 
   * ``rails g rolify Role User``
   * ``rails g rolify AdminRole AdminUser``
 
-In ``User`` class, you just have to put ``rolify`` method in it
-In ``AdminUser`` class, you would add: ``rolify :role_cname => "AdminRole"`` to make it work
+In your ``User`` model, add ``rolify`` as usual, since ``Role`` is the default rolify Role class
+In your ``AdminUser`` model, add ``rolify :role_cname => "AdminRole"`` to specify your alternate Role class
+
+You may wish to give a class roles while using it as a scope for another class' roles.
+
+For example, you might have a ``User`` class with a rolify ``Role`` table and an ``Account`` class with a rolify ``Plan`` table. An ``User`` might have the role ``:admin`` but only scoped to that user's ``Account``, while the account in turn has the role ``:platinum``.
+
+In this case you will have to call ``resourcify`` and ``rolify`` on the same model, ``Account``. Here the order of the calls is significant! This order will work:
+
+  * ``resourcify``
+  * ``rolify :role_cname => "Plan"``
+
+However, this order will not:
+
+  * ``rolify :role_cname => "Plan"``
+  * ``resourcify``
 
 ---
 ## Why doesn't rolify support ruby 1.8 ?
