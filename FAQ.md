@@ -47,15 +47,19 @@ You may wish to give a class roles while using it as a scope for another class' 
 
 For example, you might have a ``User`` class with a rolify ``Role`` table and an ``Account`` class with a rolify ``Plan`` table. An ``User`` might have the role ``:admin`` but only scoped to that user's ``Account``, while the account in turn has the role ``:platinum``.
 
-In this case you will have to call ``resourcify`` and ``rolify`` on the same model, ``Account``. Here the order of the calls is significant! This order will work:
+In this case you will have to call ``resourcify`` and ``rolify`` on the same model, ``Account``. Here the order of the calls in your model is significant! This order will work:
 
-  * ``resourcify``
-  * ``rolify :role_cname => "Plan"``
+```ruby
+resourcify
+rolify :role_cname => "Plan"
+```
 
 However, this order will not:
 
-  * ``rolify :role_cname => "Plan"``
-  * ``resourcify``
+```ruby
+rolify :role_cname => "Plan"
+resourcify
+```
 
 ---
 ## Why doesn't rolify support ruby 1.8 ?
