@@ -4,6 +4,7 @@
 * [Is it possible to have two different sets of roles in one application?](https://github.com/EppO/rolify/wiki/FAQ#is-it-possible-to-have-two-different-sets-of-roles-in-one-application-)
 * [Why rolify doesn't support ruby 1.8 ?](https://github.com/EppO/rolify/wiki/FAQ#why-rolify-doesnt-support-ruby-18-)
 * [Does rolify support Single Table Inheritance (STI) ?](https://github.com/EppO/rolify/wiki/FAQ#does-rolify-support-sti-)
+* [Is it possible to use UUID with rolify?](https://github.com/EppO/rolify/wiki/_preview#wiki-is-it-possible-to-use-uuid-with-rolify)
 
 ## When I start Rails using server, console, whatever, I get this error: 
 
@@ -94,4 +95,30 @@ end
 user = UserTypeTwo.find(1)
 base_user = user.becomes(User)
 base_user.add_role :admin 
+```
+
+## Is it possible to use UUID with rolify?
+Sure! You just need to fix your migration file. In example below - we have models Role and User:
+
+```
+class RolifyCreateRoles < ActiveRecord::Migration
+  def change
+    create_table :roles, id: :uuid do |t|
+      t.string :name
+      t.uuid :resource_id
+      t.string :resource_type
+
+      t.timestamps
+    end
+
+    create_table(:users_roles, :id => false) do |t|
+      t.uuid :user_id
+      t.uuid :role_id
+    end
+
+    add_index(:roles, :name)
+    add_index(:roles, [ :name, :resource_type, :resource_id ])
+    add_index(:users_roles, [ :user_id, :role_id ])
+  end
+end
 ```
