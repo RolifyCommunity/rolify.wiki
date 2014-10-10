@@ -30,7 +30,7 @@ gem 'rolify'
   * `# rails generate authority:install`
 
 6. Create the Role class from rolify
-  * `# rails generate rolify:role`
+  * `# rails generate rolify Role User`
 
 7. Run migrations
   * `# rake db:migrate`
