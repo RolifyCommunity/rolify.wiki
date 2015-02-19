@@ -65,7 +65,7 @@ resourcify
 Finally, if you want to use a class as a resource for a rolify class called anything but the default, you'll need to specify it in your call:
 
 ```ruby
-resourcify :plans
+resourcify :plans, role_cname: 'Plan'
 ```
 
 ---
