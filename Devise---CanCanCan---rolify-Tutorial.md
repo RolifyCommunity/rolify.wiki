@@ -1,15 +1,15 @@
-# Devise + CanCan + rolify Tutorial
+# Devise + CanCanCan + rolify Tutorial
 
-This Tutorial shows you how to setup a [Rails >=3.1](http://rubyonrails.org/) application with a strong and flexible authentication/authorization stack using [Devise](https://github.com/plataformatec/devise), [CanCan](https://github.com/ryanb/cancan) and [rolify](https://github.com/EppO/rolify) (3.0 and later)
+This Tutorial shows you how to setup a [Rails >=3.1](http://rubyonrails.org/) application with a strong and flexible authentication/authorization stack using [Devise](https://github.com/plataformatec/devise), [CanCanCan](https://github.com/CanCanCommunity/cancancan) and [rolify](https://github.com/EppO/rolify) (3.0 and later)
 
 # Installation
 
-1. First, create a bare new rails app. If you already have an existing app with Devise and Cancan set up and you just want to add rolify, just add rolify in your Gemfile, run `bundle install` and skip to step 6
+1. First, create a bare new rails app. If you already have an existing app with Devise and CanCanCan set up and you just want to add rolify, just add rolify in your Gemfile, run `bundle install` and skip to step 6
   * `# rails new rolify_tutorial`
-  * edit the `Gemfile` and add Devise, CanCan and rolify gems:
+  * edit the `Gemfile` and add Devise, CanCanCan and rolify gems:
 ```ruby
 gem 'devise'
-gem 'cancan'
+gem 'cancancan'
 gem 'rolify'
 ```
 
@@ -21,7 +21,7 @@ gem 'rolify'
 4. Create the User model from Devise
   * `# rails generate devise User`
 
-5. Create the Ability class from CanCan
+5. Create the Ability class from CanCanCan
   * `# rails generate cancan:ability`
 
 6. Create the Role class from rolify
@@ -79,7 +79,7 @@ end
 
 # Advanced Usage
 
-If you want to use class scoped role with CanCan, it's a bit tricky. Currently in CanCan 1.x, you cannot  mix instance and class checking, because the two are OR-ed and class checking skips the hash of conditions (see [https://github.com/ryanb/cancan/wiki/Checking-Abilities](https://github.com/ryanb/cancan/wiki/Checking-Abilities) for more details). 
+If you want to use class scoped role with CanCanCan, it's a bit tricky. Currently in CanCan 1.x, you cannot  mix instance and class checking, because the two are OR-ed and class checking skips the hash of conditions (see [https://github.com/CanCanCommunity/cancancan/wiki/Checking-Abilities](https://github.com/CanCanCommunity/cancancan/wiki/Checking-Abilities) for more details). 
 Let's take this ability class example:
 
 ```ruby
