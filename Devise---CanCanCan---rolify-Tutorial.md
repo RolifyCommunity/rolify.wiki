@@ -92,7 +92,7 @@ else
 end
 ```
 
-This **won't** work as you expect, because the last ``:write`` clause will always return ``true`` if you ask ``ability.can? :write, Forum``, even if your user has only a role an on instance of Forum.
+This **won't** work as you expect, because the last ``:write`` clause will always return ``true`` if you ask ``ability.can? :write, Forum``, even if your user has only a role on an instance of Forum.
 But you can use some workarounds: 
 
 * don't use the class scoped role for an instance. That means, you will need class scoped only roles and instance scoped only roles separated. In that case, it's better to use different action names like:
