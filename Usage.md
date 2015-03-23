@@ -220,4 +220,4 @@ Starting with rolify 3.0, you can search roles on instance level or class level 
         # => [ list of roles that are bound to any Forum instance or to the Forum class with "admin" as a role name and belongs to current_user roles ]
     ```
 
-Previous: [Configuration](https://github.com/EppO/rolify/wiki/Configuration)
+Previous: [Configuration](https://github.com/RolifyCommunity/rolify/wiki/Configuration)
