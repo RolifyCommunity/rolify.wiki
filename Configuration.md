@@ -80,4 +80,4 @@ class Forum
 end
 ```
 
-Previous: [Installation](https://github.com/EppO/rolify/wiki/Installation) | Next: [Usage](https://github.com/EppO/rolify/wiki/Usage)
+Previous: [Installation](https://github.com/RolifyCommunity/rolify/wiki/Installation) | Next: [Usage](https://github.com/RolifyCommunity/rolify/wiki/Usage)
