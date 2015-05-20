@@ -1,4 +1,4 @@
-Explaining Rails fixtures is outside the scope of this wiki. For more information please see [rails fixture documentation](http://guides.rubyonrails.org/testing.html#the-low-down-on-fixtures).
+Below are two ways of getting rolify to work with rails fixtures. Explaining Rails fixtures is outside the scope of this wiki. For more information please see [rails fixture documentation](http://guides.rubyonrails.org/testing.html#the-low-down-on-fixtures).
 
 Method 1: The following solution works for Rails 4.2 and assumes roles are attached to a `User` model. To get rolify working with Rails fixtures:
 
