@@ -100,7 +100,7 @@ base_user.add_role :admin
 ## Is it possible to use UUID with rolify?
 Sure! You just need to fix your migration file. In example below - we have models Role and User:
 
-```
+```ruby
 class RolifyCreateRoles < ActiveRecord::Migration
   def change
     create_table :roles, id: :uuid do |t|
