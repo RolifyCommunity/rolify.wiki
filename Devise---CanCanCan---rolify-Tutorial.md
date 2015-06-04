@@ -58,7 +58,7 @@ end
 
 ```ruby
 > user = User.new
-> user.email = "anyemail@ddress.com"
+> user.email = "anyemail@address.com"
 > user.password = "test1234"
 > user.save
 ```
