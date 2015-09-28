@@ -4,7 +4,7 @@ This Tutorial shows you how to setup a [Rails >=3.1](http://rubyonrails.org/) ap
 
 # Installation
 
-1. First, create a bare new rails app. If you already have an existing app with Devise and CanCanCan set up and you just want to add rolify, just add rolify in your Gemfile, run `bundle install` and skip to step 6
+First, create a bare new rails app. If you already have an existing app with Devise and CanCanCan set up and you just want to add rolify, just add rolify in your Gemfile, run `bundle install` and skip to step 5
   * `# rails new rolify_tutorial`
   * edit the `Gemfile` and add Devise, CanCanCan and rolify gems:
 ```ruby
