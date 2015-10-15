@@ -69,7 +69,14 @@ class Forum < ActiveRecord::Base
 end
 ```
 
-You'll need to specify ``:role_cname`` if you created another class to handle roles instead of the default one (Role). The same goes to ``rolify`` method.
+You'll need to specify ``:role_cname`` if you created another class to handle roles instead of the default one (Role).The same goes to ``rolify`` method.
+If you need a different association name that the default one (`has_many :roles`), you need to specify it as the first argument of `resourcify` like this: 
+
+```ruby
+class Forum < ActiveRecord::Base
+  resourcify :custom_association_name, :role_cname => 'Class'
+end
+```
 
 For a ``Mongoid`` class, add it after ``Mongoid::Document`` include:
 
