@@ -35,7 +35,18 @@
         user.has_role? :admin
         => true
     ```
-2. To check if a user has a role scoped to a resource:
+2. To check if a user has any global role:
+
+   ```ruby
+       user = User.find(1)
+       user.add_role :admin
+       user.add_role :moderator
+       user.add_role :client
+       
+       user.has_any_role? :admin, :moderator
+       => true
+   ```
+3. To check if a user has a role scoped to a resource:
 
     ```ruby
         user = User.find(2)
@@ -49,7 +60,7 @@
         user.has_role? :moderator, :any
         => true # returns true because the user has at least one moderator role
     ```
-3. To check if a user has a role scoped to a resource class:
+4. To check if a user has a role scoped to a resource class:
 
     ```ruby
         user = User.find(3)
@@ -65,7 +76,7 @@
         user.has_role? :moderator, :any
         => true
     ```
-4. A global role has an implicit role for all resources:
+5. A global role has an implicit role for all resources:
 
     ```ruby
         user = User.find(4)
