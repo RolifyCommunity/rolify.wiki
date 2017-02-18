@@ -201,6 +201,13 @@ or (in case you get errors with the above method)
         User.with_any_role :admin, { :name => :moderator, :resource => Forum.last }
         # => [ list of users that has admin _or_ moderator of the last forum roles ]
     ```
+4. Also, you could search by concatenating the search conditions as parameters.
+
+    ```ruby
+        User.with_any_role(:admin, { :name => :moderator, :resource => Forum.last }, { :name => :user, :resource => Forum.last })
+        # => [ list of users that has admin role without any Forum instance, moderator or user of the last forum roles ]
+    ```
+
 
 ## Resource role queries
 
