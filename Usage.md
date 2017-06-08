@@ -146,6 +146,7 @@
         => true # if user previously had an admin role
     ```
 or (in case you get errors with the above method)
+
     ```ruby
         user = User.find(1)
         user.remove_role "admin"
