@@ -185,7 +185,7 @@ or (in case you get errors with the above method)
 
     ```ruby
         User.with_role :admin
-        # => [ list of users that has admin role ]
+        # => [ list of users that have admin role ]
     ```
 
 2. Find users having _all_ specified roles. Use a hash for resource scoped role
