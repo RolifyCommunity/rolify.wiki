@@ -96,13 +96,13 @@
 **To be able to use dynamic shortcuts, you have to [enable it](Configuration#wiki-dynamic_shortcuts) first.**
 
 ```ruby
-        user = User.find(1)
-        user.add_role :admin # sets a global role
-        user.is_admin?
-        => true
-        user.add_role :moderator, Forum.first
-        user.is_moderator_of? Forum.last
-        => false
+    user = User.find(1)
+    user.add_role :admin # sets a global role
+    user.is_admin?
+    => true
+    user.add_role :moderator, Forum.first
+    user.is_moderator_of? Forum.last
+    => false
 ```
 
 ## Multiple role checking
@@ -145,13 +145,15 @@
         user.remove_role :admin
         => true # if user previously had an admin role
     ```
-or (in case you get errors with the above method)
+
+    or (in case you get errors with the above method)
 
     ```ruby
         user = User.find(1)
         user.remove_role "admin"
         => true # if user previously had an admin role
     ```
+
 2. Remove a role scoped to a resource instance
 
     ```ruby
