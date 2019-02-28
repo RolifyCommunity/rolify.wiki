@@ -5,6 +5,7 @@
 * [Why rolify doesn't support ruby 1.8 ?](#why-doesnt-rolify-support-ruby-18-)
 * [Does rolify support Single Table Inheritance (STI) ?](#does-rolify-support-sti-)
 * [Is it possible to use UUID with rolify?](#is-it-possible-to-use-uuid-with-rolify)
+* [Install rolify in a Rails Engine](#install-rolify-in-a-rails-engine)
 
 ## When I start Rails using server, console, whatever, I get this error: 
 
