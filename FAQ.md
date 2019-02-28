@@ -27,7 +27,7 @@ If you are using ActiveRecord, you should not get this error, please [fill a bug
 method_missing': undefined local variable or method scopify' for #Class:0x007ff921536890 (NameError)
 ```
 
-If you get this error, you're probably using ``less-rails`` gem, there is a conflict in the less-rails railtie with rolify's one. In the meantime, add this to your ``application.rb``:
+If you get this error, you're probably using ``less-rails`` < v2.4.2 or ``react-rails`` gem, there is a conflict in these gems railtie with rolify's one. Add this to your ``application.rb``:
 ```ruby
 require 'rolify/railtie'
 ```
