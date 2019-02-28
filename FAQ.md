@@ -97,6 +97,7 @@ base_user = user.becomes(User)
 base_user.add_role :admin 
 ```
 
+---
 ## Is it possible to use UUID with rolify?
 Sure! You just need to fix your migration file. In example below - we have models Role and User:
 
@@ -121,4 +122,25 @@ class RolifyCreateRoles < ActiveRecord::Migration
     add_index(:users_roles, [ :user_id, :role_id ])
   end
 end
+```
+
+---
+## Install rolify in a Rails Engine
+
+1. Run the generator as such
+
+```ruby
+rails generate rolify Role YourEngineName::User
+```
+
+2. Add the following to your `user.rb` file
+
+```ruby
+rolify role_cname: 'YourEngineName::Role'
+```
+
+3. Add the following to `lib/yourenginename.rb`
+
+```ruby
+require 'rolify'
 ```
