@@ -54,7 +54,7 @@ first_dealership_admin_role:
 dealership_admin:
   id: 4
   email: 'da@test.test'
-  encrypted_password: <%= Devise.bcrypt(User, 'password') %>
+  encrypted_password: <%= Devise::Encryptor.digest(User, 'password') %>
   dealership_id: 1
   roles: first_dealership_admin_role
 
