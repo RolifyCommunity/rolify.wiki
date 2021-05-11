@@ -114,11 +114,11 @@
         user.add_role :admin # sets a global role
         user.add_role :moderator, Forum.first # sets a role scoped to a resource instance
         user.add_role :visitor, Forum # sets a role scoped to a resource class
-        user.has_all_roles? :admin, { :name => :moderator, :resource => Forum.first }, { :name => :visitor, :resource => Forum }
+        user.has_all_roles? :admin, { name: :moderator, resource: Forum.first }, { name: :visitor, resource: Forum }
         => true
-        user.has_all_roles? :admin, { :name => :moderator, :resource => Forum.last }
+        user.has_all_roles? :admin, { name: :moderator, resource: Forum.last }
         => false
-        user.has_all_roles? :god, { :name => :visitor, :resource => Forum }
+        user.has_all_roles? :god, { name: :visitor, resource: Forum }
         => false
     ```
 2. Check if the user has ANY of the specified role(s)
@@ -128,11 +128,11 @@
         user.add_role :admin # sets a global role
         user.add_role :moderator, Forum.first # sets a role scoped to a resource
         user.add_role :visitor, Forum # set a role scoped to a resource class
-        user.has_any_role? :admin, { :name => :moderator, :resource => Forum.first }, { :name => :visitor, :resource => Forum }
+        user.has_any_role? :admin, { name: :moderator, resource: Forum.first }, { name: :visitor, resource: Forum }
         => true
-        user.has_any_role? :admin, { :name => :moderator, :resource => Forum.last }
+        user.has_any_role? :admin, { name: :moderator, resource: Forum.last }
         => true
-        user.has_any_role? :god, { :name => :visitor, :resource => Forum }
+        user.has_any_role? :god, { name: :visitor, resource: Forum }
         => true
     ```
 
@@ -194,20 +194,20 @@
 2. Find users having _all_ specified roles. Use a hash for resource scoped role
 
     ```ruby
-        User.with_all_roles :admin, { :name => :moderator, :resource => Forum }
+        User.with_all_roles :admin, { name: :moderator, resource: Forum }
         # => [ list of users that has admin _and_ moderator of forum roles ]
     ```
 
 3. Find users having _any_ specified roles. Use a hash too for resource scoped role
 
     ```ruby
-        User.with_any_role :admin, { :name => :moderator, :resource => Forum.last }
+        User.with_any_role :admin, { name: :moderator, resource: Forum.last }
         # => [ list of users that has admin _or_ moderator of the last forum roles ]
     ```
 4. Also, you could search by concatenating the search conditions as parameters.
 
     ```ruby
-        User.with_any_role(:admin, { :name => :moderator, :resource => Forum.last }, { :name => :user, :resource => Forum.last })
+        User.with_any_role(:admin, { name: :moderator, resource: Forum.last }, { name: :user, resource: Forum.last })
         # => [ list of users that has admin role without any Forum instance, moderator or user of the last forum roles ]
     ```
 
