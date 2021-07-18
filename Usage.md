@@ -244,4 +244,31 @@ Starting with rolify 3.0, you can search roles on instance level or class level 
         # => [ list of roles that are bound to specific Forum instance and belongs to current_user roles ]
     ```
 
+## Finding roles through associations
+
+user.rb
+```
+has_many :forums, through: :roles, source: :resource, source_type:  :Forum
+has_many :moderated_forums, -> { where(roles: {name: :moderator}) }, through: :roles, source: :resource, source_type:  :Forum
+```
+let's you do
+```
+@user.forums 
+# => [ all the forums where the @user has a role ]
+@user.moderated_forums
+# => [ all the forums where the @user has a moderator ]
+```
+forum.rb
+```
+has_many :users, through: :roles, class_name: 'User', source: :users
+has_many :moderators, -> { where(:roles => {name: :moderator}) }, through: :roles, class_name: 'User', source: :users
+```
+let's you do
+```
+@forum.users
+# => [ all the users that have a role in this forum ]
+@forum.moderators
+# => [ all the users that have a moderator role in this forum ]
+```
+
 Previous: [Configuration](https://github.com/RolifyCommunity/rolify/wiki/Configuration)
