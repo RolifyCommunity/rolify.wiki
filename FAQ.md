@@ -78,24 +78,27 @@ In the case you _have_ to use 1.8 for whatever reason, this [repository](https:/
 ---
 ## Does rolify support STI ?
 
-If you use ActiveRecord STI and add ``rolify`` method only in the superclass, you should use ``becomes`` AR method before using any rolify commands, like this:
+If you use ActiveRecord STI and add ``resourcify`` method only in the superclass, you should use ``becomes`` AR method before using any rolify commands, like this:
 ```ruby
-class User < ActiveRecord::Base
-  rolify
+class Forum < ActiveRecord::Base
+  resourcify
   ...
 end
 
-class UserTypeOne < User
+class ForumTypeOne < Forum
   ....
 end
 
-class UserTypeTwo < User
+class ForumTypeTwo < Forum
   ....
 end
 
-user = UserTypeTwo.find(1)
-base_user = user.becomes(User)
-base_user.add_role :admin 
+user = User.find(1)
+forum = ForumTypeOne.find(1)
+base_forum = forum.becomes(Forum)
+user.add_role(:admin, base_forum)
+user.has_role?(:admin, forum) # false
+user.has_role?(:admin, forum.becomes(Forum)) # true
 ```
 
 ---
